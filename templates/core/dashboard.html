@@ -6,6 +6,7 @@
 {% block app_content %}
 {% if dashboard_charts %}{{ dashboard_charts|json_script:"pbr-dash-charts" }}{% endif %}
 <div class="dash dash--v2">
+  {% include "includes/pbr_navidad_banner.html" %}
   <header class="dash-header dash-header--v2">
     <div>
       <p class="dash-header__eyebrow">{{ marca_portal.nombre }}</p>

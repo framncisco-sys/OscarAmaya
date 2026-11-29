@@ -1,0 +1,116 @@
+{% comment %}Ventana flotante animada automática: 25 de diciembre (Navidad) y 1 de enero (Año Nuevo).{% endcomment %}
+{% if pbr_navidad.activo and pbr_navidad.modal_tipo %}
+<div
+  class="pbr-navidad-modal"
+  id="pbr-navidad-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="pbr-navidad-modal-title"
+  data-modal-tipo="{{ pbr_navidad.modal_tipo }}"
+  data-fecha-clave="{{ pbr_navidad.fecha_clave }}"
+  data-es-preview="{% if pbr_navidad.es_preview %}1{% else %}0{% endif %}"
+  hidden
+>
+  <div class="pbr-navidad-modal__backdrop" data-navidad-modal-close></div>
+
+  <div class="pbr-navidad-modal__card pbr-navidad-modal__card--{{ pbr_navidad.modal_tipo }}">
+    <div class="pbr-navidad-modal__sparkles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <button type="button" class="pbr-navidad-modal__close" data-navidad-modal-close aria-label="Cerrar mensaje">×</button>
+
+    {% if pbr_navidad.modal_tipo == "navidad" %}
+    <div class="pbr-navidad-modal__emblem" aria-hidden="true">
+      <svg viewBox="0 0 220 120" focusable="false">
+        <defs>
+          <radialGradient id="pbrModalGlowN" cx="50%" cy="45%" r="50%">
+            <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95"/>
+            <stop offset="50%" stop-color="#f5d061" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#f5d061" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="pbr-bethlehem-star">
+          <circle cx="110" cy="22" r="20" fill="url(#pbrModalGlowN)"/>
+          <path d="M110,4 L113,19 L128,22 L113,25 L110,40 L107,25 L92,22 L107,19 Z" fill="#fef3c7"/>
+        </g>
+        <path d="M36,60 L110,30 L184,60" fill="none" stroke="#e6c667" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M50,55 L50,104 M170,55 L170,104" stroke="#d4af37" stroke-width="2"/>
+        <line x1="28" y1="104" x2="192" y2="104" stroke="#d4af37" stroke-width="1.5" opacity="0.75"/>
+        <!-- María -->
+        <circle cx="84" cy="67" r="6" fill="rgba(230,198,103,0.16)" stroke="#e6c667" stroke-width="1.6"/>
+        <path d="M78,73 C72,81 70,92 69,103 L92,103 C92,91 90,80 87,73 Z" fill="rgba(230,198,103,0.16)" stroke="#e6c667" stroke-width="1.6"/>
+        <!-- José -->
+        <circle cx="136" cy="61" r="6.2" fill="rgba(230,198,103,0.16)" stroke="#e6c667" stroke-width="1.6"/>
+        <path d="M130,68 C127,79 126,91 126,103 L148,103 C148,89 145,77 141,68 Z" fill="rgba(230,198,103,0.16)" stroke="#e6c667" stroke-width="1.6"/>
+        <path d="M151,54 L151,103" stroke="#d4af37" stroke-width="1.5"/>
+        <!-- Niño Jesús en el pesebre -->
+        <circle cx="110" cy="89" r="15" fill="url(#pbrModalGlowN)" opacity="0.75"/>
+        <circle cx="110" cy="87" r="3.8" fill="#fffbeb" stroke="#d4af37" stroke-width="1"/>
+        <path d="M97,92 L123,92 L119,100 L101,100 Z" fill="rgba(212,175,55,0.28)" stroke="#e6c667" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <p class="pbr-navidad-modal__badge">25 de Diciembre · Solemnidad de la Natividad del Señor</p>
+    <h2 id="pbr-navidad-modal-title" class="pbr-navidad-modal__title">¡Feliz Navidad!</h2>
+    <p class="pbr-navidad-modal__text">
+      En este día santo en que celebramos el nacimiento de Nuestro Señor Jesucristo,
+      <strong>{{ marca_portal.nombre|default:"Paredes Desarrollos Inmobiliarios" }}</strong>
+      le desea que la paz de Belén, la unión familiar y las bendiciones del Altísimo
+      colmen su hogar y acompañen cada proyecto.
+    </p>
+    <blockquote class="pbr-navidad-modal__quote">
+      «Gloria a Dios en las alturas y en la tierra paz a los hombres de buena voluntad.»
+      <cite>— Lucas 2, 14</cite>
+    </blockquote>
+    <div class="pbr-navidad-modal__actions">
+      <button type="button" class="pbr-navidad-modal__btn" data-navidad-modal-close>
+        Recibir bendición y continuar
+      </button>
+    </div>
+
+    {% elif pbr_navidad.modal_tipo == "anio_nuevo" %}
+    <div class="pbr-navidad-modal__emblem" aria-hidden="true">
+      <svg viewBox="0 0 220 120" focusable="false">
+        <defs>
+          <radialGradient id="pbrModalGlowA" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95"/>
+            <stop offset="55%" stop-color="#e6c667" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#e6c667" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="110" cy="58" r="46" fill="url(#pbrModalGlowA)"/>
+        <circle cx="110" cy="58" r="36" fill="none" stroke="#e6c667" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <circle cx="110" cy="58" r="30" fill="rgba(212,175,55,0.12)" stroke="#d4af37" stroke-width="1.3"/>
+        <!-- Cruz dorada estilizada + rayos -->
+        <g class="pbr-bethlehem-star">
+          <path d="M110,12 L112,24 L122,26 L112,28 L110,40 L108,28 L98,26 L108,24 Z" fill="#fef3c7"/>
+        </g>
+        <text x="110" y="68" text-anchor="middle" fill="#fef3c7" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="2">{{ pbr_navidad.anio_nuevo }}</text>
+        <path d="M74,98 Q110,88 146,98" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+        <!-- Arbolitos laterales -->
+        <polygon points="44,54 32,78 38,78 28,96 60,96 50,78 56,78" fill="rgba(27,94,67,0.85)" stroke="#d4af37" stroke-width="1.1"/>
+        <polygon points="176,54 164,78 170,78 160,96 192,96 182,78 188,78" fill="rgba(27,94,67,0.85)" stroke="#d4af37" stroke-width="1.1"/>
+      </svg>
+    </div>
+
+    <p class="pbr-navidad-modal__badge">1 de Enero · Solemnidad de Santa María, Madre de Dios</p>
+    <h2 id="pbr-navidad-modal-title" class="pbr-navidad-modal__title">¡Próspero y Bendecido Año Nuevo {{ pbr_navidad.anio_nuevo }}!</h2>
+    <p class="pbr-navidad-modal__text">
+      Damos gracias a Dios por el camino recorrido y encomendamos a su providencia
+      este nuevo año. <strong>{{ marca_portal.nombre|default:"Paredes Desarrollos Inmobiliarios" }}</strong>
+      le desea salud, sabiduría, paz y abundantes frutos en su familia y en cada meta que emprenda.
+    </p>
+    <blockquote class="pbr-navidad-modal__quote">
+      «El Señor te bendiga y te proteja, haga brillar su rostro sobre ti y te conceda la paz.»
+      <cite>— Números 6, 24-26</cite>
+    </blockquote>
+    <div class="pbr-navidad-modal__actions">
+      <button type="button" class="pbr-navidad-modal__btn" data-navidad-modal-close>
+        Comenzar el año {{ pbr_navidad.anio_nuevo }}
+      </button>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

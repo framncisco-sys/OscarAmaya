@@ -80,6 +80,7 @@
   </script>
   <title>{% block title %}Paredes Bienes Raíces{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'theme.css' %}?v={{ pbr_cache_v }}">
+  {% if pbr_navidad.activo %}<link rel="stylesheet" href="{% static 'css/pbr-navidad.css' %}?v={{ pbr_cache_v }}">{% endif %}
   <script src="{% static 'js/pbr-viewport.js' %}?v={{ pbr_cache_v }}"></script>
   <script src="{% static 'js/pbr-progress.js' %}?v={{ pbr_cache_v }}" defer></script>
   <script src="{% static 'js/pbr-offline.js' %}?v={{ pbr_cache_v }}" defer></script>
@@ -88,7 +89,7 @@
   <script src="{% static 'js/pbr-pwa-install.js' %}?v={{ pbr_cache_v }}" defer></script>
   <link rel="manifest" href="{% url 'pbr_web_manifest' %}">
 </head>
-<body class="{% block body_class %}app-body{% endblock %}">
+<body class="{% block body_class %}app-body{% endblock %}{% if pbr_navidad.activo %} pbr-navidad-on{% endif %}">
 {% timezone "America/El_Salvador" %}
   {% include "includes/pbr_system_loader.html" %}
   <script>
@@ -115,6 +116,7 @@
     Sin conexión. Puede consultar pantallas ya abiertas; para guardar necesitará internet.
   </div>
   <header class="app-header" id="pbr-app-header" data-pbr-header>
+    {% include "includes/pbr_navidad_header.html" %}
     <div class="app-wrap app-header__inner">
       <a class="brand brand--logo" href="{% url 'home' %}" aria-label="{{ marca_portal.nombre|default:'Paredes' }} — inicio">
         <img src="{% static marca_portal.logo|default:'logo_paredes_desarrollos.png' %}" alt="{{ marca_portal.nombre|default:'Paredes' }}" class="brand__img" decoding="async">
@@ -189,7 +191,9 @@
     {% endif %}
     {% block content %}{% endblock %}
   </main>
+  {% include "includes/pbr_navidad_modal.html" %}
   {% block extra_js %}{% endblock %}
+  {% if pbr_navidad.activo %}<script src="{% static 'js/pbr-navidad.js' %}?v={{ pbr_cache_v }}" defer></script>{% endif %}
   <script src="{% static 'js/pbr-recibo-wa.js' %}?v={{ pbr_cache_v }}" defer></script>
   <script>
     (function () {

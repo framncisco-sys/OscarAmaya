@@ -1,0 +1,115 @@
+{% comment %}Banner formal de Navidad y Fin de Año (concepto Católico Romano): Nacimiento + Arbolitos + Estrella de Belén.{% endcomment %}
+{% if pbr_navidad.activo %}
+<section class="pbr-navidad-banner{% if modo_login %} pbr-navidad-banner--login{% endif %}" id="pbr-navidad-banner" aria-label="Saludo de Navidad y Fin de Año">
+  <div class="pbr-navidad-banner__stars" aria-hidden="true">
+    <span class="pbr-star pbr-star--1"></span>
+    <span class="pbr-star pbr-star--2"></span>
+    <span class="pbr-star pbr-star--3"></span>
+    <span class="pbr-star pbr-star--4"></span>
+    <span class="pbr-star pbr-star--5"></span>
+    <span class="pbr-star pbr-star--6"></span>
+  </div>
+
+  <!-- Nacimiento / Sagrada Familia (trazo dorado elegante) -->
+  <div class="pbr-navidad-banner__art pbr-navidad-banner__art--nativity" aria-hidden="true">
+    <svg viewBox="0 0 210 112" focusable="false">
+      <defs>
+        <radialGradient id="pbrStarGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffbeb" stop-opacity="1"/>
+          <stop offset="45%" stop-color="#f5d061" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#f5d061" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="pbrGoldStroke" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#f7e396"/>
+          <stop offset="50%" stop-color="#d4af37"/>
+          <stop offset="100%" stop-color="#a8821e"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Estrella de Belén animada -->
+      <g class="pbr-bethlehem-star">
+        <circle cx="148" cy="20" r="18" fill="url(#pbrStarGlow)"/>
+        <path d="M148,5 L150.5,17.5 L163,20 L150.5,22.5 L148,35 L145.5,22.5 L133,20 L145.5,17.5 Z" fill="#fef3c7"/>
+        <path d="M148,24 L106,82" stroke="#fde68a" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.55"/>
+      </g>
+
+      <!-- Establo de Belén -->
+      <path d="M26,48 L104,16 L178,48" fill="none" stroke="url(#pbrGoldStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M40,44 L40,98 M164,44 L164,98" stroke="url(#pbrGoldStroke)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M40,52 L60,38 M164,52 L144,38" stroke="url(#pbrGoldStroke)" stroke-width="1.3" opacity="0.7"/>
+      <line x1="20" y1="98" x2="188" y2="98" stroke="url(#pbrGoldStroke)" stroke-width="1.4" opacity="0.7"/>
+
+      <!-- Virgen María (arrodillada a la izquierda) -->
+      <g fill="none" stroke="url(#pbrGoldStroke)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="77" cy="57" r="6" fill="rgba(212,175,55,0.12)"/>
+        <path d="M72,53 Q77,48 82,53"/>
+        <path d="M71,62 C64,70 61,84 60,97 L84,97 C84,84 83,72 80,64 Z" fill="rgba(212,175,55,0.12)"/>
+        <path d="M79,71 Q86,75 90,81"/>
+      </g>
+
+      <!-- San José (de pie / inclinado a la derecha con bastón) -->
+      <g fill="none" stroke="url(#pbrGoldStroke)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="129" cy="51" r="6.2" fill="rgba(212,175,55,0.12)"/>
+        <path d="M123,58 C120,70 119,84 119,97 L141,97 C141,82 138,68 134,58 Z" fill="rgba(212,175,55,0.12)"/>
+        <path d="M122,67 Q115,73 112,80"/>
+        <path d="M144,44 L144,97 M144,44 C144,39 149,39 149,43" stroke-width="1.5"/>
+      </g>
+
+      <!-- Pesebre y Niño Jesús en el centro -->
+      <g>
+        <circle cx="102" cy="83" r="14" fill="url(#pbrStarGlow)" opacity="0.7"/>
+        <circle cx="102" cy="81" r="3.6" fill="#fef3c7" stroke="#d4af37" stroke-width="1"/>
+        <path d="M93,86 Q102,91 111,86" fill="none" stroke="#fef3c7" stroke-width="2" stroke-linecap="round"/>
+        <path d="M89,85 L115,85 L111,94 L93,94 Z" fill="rgba(212,175,55,0.22)" stroke="url(#pbrGoldStroke)" stroke-width="1.4"/>
+        <path d="M94,94 L90,98 M110,94 L114,98" stroke="url(#pbrGoldStroke)" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Mensaje formal -->
+  <div class="pbr-navidad-banner__body">
+    <p class="pbr-navidad-banner__kicker">{{ pbr_navidad.etapa_liturgica }}</p>
+    <h2 class="pbr-navidad-banner__title">Feliz Navidad y Próspero Año Nuevo {{ pbr_navidad.anio_nuevo }}</h2>
+    <p class="pbr-navidad-banner__lead">
+      Que la luz del Niño Jesús llene de paz, fe y prosperidad su hogar y cada uno de sus proyectos.
+    </p>
+  </div>
+
+  <!-- Arbolitos de Navidad dorados -->
+  <div class="pbr-navidad-banner__art pbr-navidad-banner__art--trees" aria-hidden="true">
+    <svg viewBox="0 0 180 112" focusable="false">
+      <!-- Árbol izquierdo pequeño -->
+      <g opacity="0.82">
+        <polygon points="36,38 22,64 29,64 18,86 27,86 15,100 57,100 45,86 54,86 43,64 50,64" fill="rgba(27,94,67,0.75)" stroke="#d4af37" stroke-width="1.1"/>
+        <rect x="33" y="100" width="6" height="8" fill="#8c6821"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--a" cx="36" cy="34" r="2.6" fill="#fef08a"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--b" cx="30" cy="70" r="1.8" fill="#fde68a"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--c" cx="42" cy="88" r="1.8" fill="#fde68a"/>
+      </g>
+      <!-- Árbol central elegante -->
+      <g>
+        <polygon points="94,18 74,50 84,50 66,76 78,76 58,100 130,100 110,76 122,76 104,50 114,50" fill="rgba(27,94,67,0.9)" stroke="#e6c667" stroke-width="1.4"/>
+        <rect x="90" y="100" width="8" height="9" fill="#a8821e"/>
+        <path class="pbr-tree-spark pbr-tree-spark--a" d="M94,8 L96,14 L102,16 L96,18 L94,24 L92,18 L86,16 L92,14 Z" fill="#fef08a"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--b" cx="86" cy="56" r="2.1" fill="#fef3c7"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--c" cx="103" cy="64" r="2" fill="#f59e0b"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--a" cx="82" cy="82" r="2.2" fill="#fde68a"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--b" cx="107" cy="88" r="2" fill="#fef3c7"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--c" cx="94" cy="74" r="1.9" fill="#d4af37"/>
+      </g>
+      <!-- Árbol derecho pequeño -->
+      <g opacity="0.82">
+        <polygon points="146,42 133,66 140,66 130,87 138,87 127,100 165,100 154,87 162,87 152,66 159,66" fill="rgba(27,94,67,0.75)" stroke="#d4af37" stroke-width="1.1"/>
+        <rect x="143" y="100" width="6" height="8" fill="#8c6821"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--c" cx="146" cy="38" r="2.5" fill="#fef08a"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--a" cx="141" cy="75" r="1.8" fill="#fde68a"/>
+        <circle class="pbr-tree-spark pbr-tree-spark--b" cx="152" cy="90" r="1.8" fill="#fde68a"/>
+      </g>
+    </svg>
+  </div>
+
+  {% if not modo_login %}
+  <button type="button" class="pbr-navidad-banner__close" id="pbr-navidad-banner-close" aria-label="Ocultar saludo navideño" title="Ocultar temporalmente">×</button>
+  {% endif %}
+</section>
+{% endif %}

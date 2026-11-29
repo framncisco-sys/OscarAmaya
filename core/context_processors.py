@@ -23,13 +23,15 @@ def _es_ruta_catalogo(request) -> bool:
 
 
 from core.pbr_icons import PBR_APPLE_TOUCH_SIZES, PBR_CACHE_VERSION, PBR_ICON_VERSION
+from core.temporada_navidad import construir_contexto_navidad
 
 
-def pbr_assets_context(_request):
+def pbr_assets_context(request):
     return {
         "pbr_icon_v": PBR_ICON_VERSION,
         "pbr_cache_v": PBR_CACHE_VERSION,
         "pbr_apple_touch_sizes": PBR_APPLE_TOUCH_SIZES,
+        "pbr_navidad": construir_contexto_navidad(request),
     }
 
 
