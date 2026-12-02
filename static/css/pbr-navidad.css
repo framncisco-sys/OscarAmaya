@@ -15,6 +15,8 @@
 
 /* ——— 1. Cabecera: Guirnalda con luces cálidas + Corona de Adviento ——— */
 body.pbr-navidad-on .app-header {
+  position: relative;
+  padding-top: 1.35rem;
   border-bottom: 1px solid rgba(212, 175, 55, 0.45);
   box-shadow: 0 4px 18px rgba(7, 30, 56, 0.08);
   overflow: visible;
@@ -25,10 +27,10 @@ body.pbr-navidad-on .app-header {
   top: 0;
   left: 0;
   right: 0;
-  height: 22px;
+  height: 28px;
   pointer-events: none;
   z-index: 3;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .pbr-navidad-garland__svg {
@@ -108,18 +110,20 @@ body.pbr-navidad-on .app-header {
   50% { opacity: 1; }
 }
 
-/* ——— 2. Menú lateral profesional (corporativo + toque litúrgico) ———
-   Estructura intacta; contraste limpio, jerarquía clara, dorado solo como acento. */
+/* ——— 2. Menú lateral católico romano (navy + oro + nieve + arbolitos) ———
+   Como el mockup: presencia elegante, hubs blancos legibles sobre navy. */
 body.pbr-navidad-on .app-sidebar {
   position: sticky;
   background:
-    linear-gradient(180deg, #ffffff 0%, #f5f8fc 55%, #eef3f9 100%);
-  border: 1px solid rgba(15, 39, 68, 0.12);
-  border-left: 3px solid #003366;
-  color: var(--pbr-text);
+    radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.18), transparent 36%),
+    radial-gradient(circle at 88% 92%, rgba(27, 94, 67, 0.22), transparent 40%),
+    linear-gradient(180deg, #061a31 0%, #0b2b50 48%, #071e38 100%);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  border-left: 3px solid var(--pbr-xmas-gold);
+  color: #f1f5f9;
   box-shadow:
-    0 18px 40px rgba(15, 23, 42, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 18px 42px rgba(6, 26, 49, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
 }
 
@@ -129,17 +133,46 @@ body.pbr-navidad-on .app-sidebar::before {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #003366 0%, #d4af37 45%, #003366 100%);
-  background-size: 180% 100%;
-  animation: pbrGoldShimmer 7s linear infinite;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #1b5e43, #d4af37, #f6e29c, #d4af37, #1b5e43, transparent);
+  background-size: 200% 100%;
+  animation: pbrGoldShimmer 5.5s linear infinite;
   z-index: 3;
   pointer-events: none;
 }
 
 @keyframes pbrGoldShimmer {
   0% { background-position: 0% 50%; }
-  100% { background-position: 180% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.pbr-navidad-sidebar-ornaments {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pbr-navidad-sidebar-tree {
+  position: absolute;
+  width: 34px;
+  height: 48px;
+  opacity: 0.88;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+}
+
+.pbr-navidad-sidebar-tree--l { left: 6px; bottom: 118px; }
+.pbr-navidad-sidebar-tree--r { right: 6px; bottom: 118px; }
+
+.pbr-tree-spark {
+  animation: pbrTreeSpark 2.4s ease-in-out infinite;
+}
+
+.pbr-tree-spark--b { animation-delay: 1.1s; }
+
+@keyframes pbrTreeSpark {
+  0%, 100% { opacity: 0.45; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 
 /* Canvas de nieve blanca exclusivamente dentro del menú */
@@ -153,33 +186,35 @@ body.pbr-navidad-on .app-sidebar::before {
 }
 
 /* Todo el contenido interactivo del menú queda por encima de la nieve */
-body.pbr-navidad-on .app-sidebar > :not(.pbr-navidad-menu-snow) {
+body.pbr-navidad-on .app-sidebar > :not(.pbr-navidad-menu-snow):not(.pbr-navidad-sidebar-ornaments) {
   position: relative;
   z-index: 2;
 }
 
-/* Badge de temporada (discreto y formal) */
+/* Badge de temporada (oro sobre navy — Feliz Año Nuevo 2027) */
 .pbr-navidad-sidebar-badge {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.38rem 0.65rem;
+  gap: 0.45rem;
+  margin: 0.15rem 0.35rem 0.55rem;
+  padding: 0.48rem 0.75rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(0, 51, 102, 0.08), rgba(212, 175, 55, 0.16));
-  border: 1px solid rgba(0, 51, 102, 0.14);
-  color: #003366;
-  font-size: 0.7rem;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(246, 226, 156, 0.12));
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  color: #f6e29c;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.18);
 }
 
 .pbr-navidad-sidebar-badge svg {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
-  color: #a8821e;
+  color: #f6e29c;
 }
 
 body.pbr-navidad-on .app-sidebar__brand-chip {
@@ -387,7 +422,10 @@ body.pbr-navidad-on .sidebar-session {
 }
 
 html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f8fc 55%, #eef3f9 100%) !important;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.18), transparent 36%),
+    radial-gradient(circle at 88% 92%, rgba(27, 94, 67, 0.22), transparent 40%),
+    linear-gradient(180deg, #061a31 0%, #0b2b50 48%, #071e38 100%) !important;
 }
 
 /* ——— 3. Banner formal de Navidad y Fin de Año (Dashboard + Login) ——— */
@@ -755,14 +793,28 @@ body.pbr-navidad-on.app-body--login .login-panel {
   }
 
   .pbr-navidad-banner__art--trees {
-    display: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .pbr-navidad-banner__art--trees svg {
+    max-width: 160px;
+    margin: 0 auto;
   }
 }
 
 @media (max-width: 639px) {
   .pbr-navidad-garland {
-    height: 15px;
+    height: 20px;
   }
+
+  .pbr-navidad-sidebar-tree {
+    width: 26px;
+    height: 38px;
+  }
+
+  .pbr-navidad-sidebar-tree--l { bottom: 96px; }
+  .pbr-navidad-sidebar-tree--r { bottom: 96px; }
 
   /* En teléfono estrecho, corona compacta arriba para no chocar con logo/salir */
   .pbr-adviento-wreath {

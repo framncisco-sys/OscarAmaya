@@ -47,7 +47,7 @@
         swayAmp: 0.25 + layer * 0.55,
         swayFreq: 0.008 + Math.random() * 0.014,
         phase: Math.random() * Math.PI * 2,
-        alpha: 0.35 + layer * 0.55,
+        alpha: 0.55 + layer * 0.42,
       };
     }
 
@@ -62,7 +62,7 @@
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var targetCount = Math.min(62, Math.max(28, Math.round((width * height) / 4800)));
+      var targetCount = Math.min(88, Math.max(40, Math.round((width * height) / 3600)));
       while (flakes.length < targetCount) {
         flakes.push(createFlake(true));
       }
@@ -217,6 +217,40 @@
     initMenuSnow();
     initNavidadModal();
     initBannerToggle();
+    // #region agent log
+    try {
+      var sidebar = document.getElementById("pbr-app-sidebar");
+      var badge = document.querySelector(".pbr-navidad-sidebar-badge");
+      var bannerTitle = document.querySelector(".pbr-navidad-banner__title");
+      var modalTitle = document.getElementById("pbr-navidad-modal-title");
+      var cs = sidebar ? window.getComputedStyle(sidebar) : null;
+      fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
+        body: JSON.stringify({
+          sessionId: "f90248",
+          runId: "navidad-restore",
+          hypothesisId: "A-E",
+          location: "pbr-navidad.js:init",
+          message: "christmas presence probe",
+          data: {
+            bodyOn: document.body.classList.contains("pbr-navidad-on"),
+            garland: !!document.querySelector(".pbr-navidad-garland"),
+            wreath: !!document.querySelector(".pbr-adviento-wreath"),
+            nativity: !!document.querySelector(".pbr-navidad-banner__art--nativity"),
+            treesBanner: !!document.querySelector(".pbr-navidad-banner__art--trees"),
+            treesSidebar: document.querySelectorAll(".pbr-navidad-sidebar-tree").length,
+            snow: !!document.getElementById("pbr-navidad-menu-snow"),
+            badgeText: badge ? (badge.textContent || "").replace(/\s+/g, " ").trim() : null,
+            bannerTitle: bannerTitle ? (bannerTitle.textContent || "").trim() : null,
+            modalTitle: modalTitle ? (modalTitle.textContent || "").trim() : null,
+            sidebarBg: cs ? (cs.backgroundImage || cs.backgroundColor || "").slice(0, 160) : null,
+          },
+          timestamp: Date.now(),
+        }),
+      }).catch(function () {});
+    } catch (e) {}
+    // #endregion
   }
 
   if (document.readyState === "loading") {
