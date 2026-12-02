@@ -130,40 +130,60 @@
           <span class="pbr-install-btn__text">Instalar app</span>
         </button>
         {% if request.user.is_authenticated %}
-        <div class="app-user-chip" aria-label="Usuario en sesión">
-          <div class="app-user-chip__avatar" aria-hidden="true">
-            {% if request.user.get_full_name %}
-              {{ request.user.get_full_name|slice:":1"|upper }}
-            {% else %}
-              {{ request.user.username|slice:":1"|upper }}
-            {% endif %}
-          </div>
-          <div class="app-user-chip__body">
-            <span class="app-user-chip__name">
-              {% if request.user.get_full_name %}{{ request.user.get_full_name }}{% else %}{{ request.user.username }}{% endif %}
-            </span>
-            {% if request.user.get_full_name %}
-            <span class="app-user-chip__login">@{{ request.user.username }}</span>
-            {% endif %}
-            <span class="app-role-badge{% if request.user.is_superuser %} app-role-badge--admin{% endif %}">
-              <span class="status-badge status-badge--online status-badge--compact" title="Conectado" aria-hidden="true"></span>
-              {% if request.user.is_superuser %}
-                Superusuario
-              {% elif perfil_app_ctx %}
-                {{ perfil_app_ctx.get_rol_display }}
+        <div class="app-user-menu" data-pbr-user-menu>
+          <button type="button" class="app-user-chip app-user-chip--live{% if request.user.is_superuser %} app-user-chip--admin{% endif %}" id="pbr-user-chip" aria-expanded="false" aria-controls="pbr-user-menu-panel" aria-haspopup="true" title="Cuenta en sesión">
+            <span class="app-user-chip__ring" aria-hidden="true"></span>
+            <span class="app-user-chip__avatar" aria-hidden="true">
+              {% if request.user.get_full_name %}
+                {{ request.user.get_full_name|slice:":1"|upper }}
               {% else %}
-                Sin perfil
+                {{ request.user.username|slice:":1"|upper }}
               {% endif %}
+              <span class="app-user-chip__online" title="Conectado"></span>
             </span>
+            <span class="app-user-chip__body">
+              <span class="app-user-chip__name">
+                {% if request.user.get_full_name %}{{ request.user.get_full_name }}{% else %}{{ request.user.username }}{% endif %}
+              </span>
+              {% if request.user.get_full_name %}
+              <span class="app-user-chip__login">@{{ request.user.username }}</span>
+              {% endif %}
+              <span class="app-role-badge{% if request.user.is_superuser %} app-role-badge--admin{% endif %}">
+                <span class="status-badge status-badge--online status-badge--compact" title="Conectado" aria-hidden="true"></span>
+                {% if request.user.is_superuser %}
+                  Superusuario
+                {% elif perfil_app_ctx %}
+                  {{ perfil_app_ctx.get_rol_display }}
+                {% else %}
+                  Sin perfil
+                {% endif %}
+              </span>
+            </span>
+            <span class="app-user-chip__caret" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="app-user-menu__panel" id="pbr-user-menu-panel" hidden>
+            <div class="app-user-menu__head">
+              <strong>{% if request.user.get_full_name %}{{ request.user.get_full_name }}{% else %}{{ request.user.username }}{% endif %}</strong>
+              <span>{% if request.user.is_superuser %}Superusuario{% elif perfil_app_ctx %}{{ perfil_app_ctx.get_rol_display }}{% else %}Sesión activa{% endif %}</span>
+            </div>
+            {% if not es_vendedor_restringido %}
+            <a href="{% url 'dashboard' %}" class="app-user-menu__item">Dashboard</a>
+            {% if puede_cambiar_empresa %}
+            <a href="{% url 'elegir_marca' %}" class="app-user-menu__item">Cambiar empresa</a>
+            {% endif %}
+            {% endif %}
+            {% if request.user.is_superuser or puede_gestionar_usuarios_app %}
+            <a href="{% url 'app:backup_hub' %}" class="app-user-menu__item">Copias de seguridad</a>
+            {% endif %}
+            <a href="{% url 'app:sensitive_reauth' %}?next={{ request.path|urlencode }}" class="app-user-menu__item">Confirmar acceso</a>
+            <form method="post" action="{% url 'logout' %}" class="app-user-menu__logout" data-pbr-offline="skip">
+              {% csrf_token %}
+              <button type="submit" class="app-user-menu__item app-user-menu__item--danger">Cerrar sesión</button>
+            </form>
           </div>
         </div>
-        <form method="post" action="{% url 'logout' %}" class="app-header__logout" data-pbr-offline="skip">
-          {% csrf_token %}
-          <button type="submit" class="app-header__logout-btn" title="Cerrar sesión">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            <span>Salir</span>
-          </button>
-        </form>
         {% elif request.resolver_match.url_name != 'login' %}
         <nav class="app-nav app-nav--guest" aria-label="Acceso al sistema">
           <a href="{% url 'login' %}" class="app-nav__cta">
@@ -192,8 +212,11 @@
     {% block content %}{% endblock %}
   </main>
   {% include "includes/pbr_navidad_modal.html" %}
+  {% include "includes/pbr_backup_reminder.html" %}
   {% block extra_js %}{% endblock %}
   {% if pbr_navidad.activo %}<script src="{% static 'js/pbr-navidad.js' %}?v={{ pbr_cache_v }}" defer></script>{% endif %}
+  <script src="{% static 'js/pbr-user-menu.js' %}?v={{ pbr_cache_v }}" defer></script>
+  <script src="{% static 'js/pbr-backup-reminder.js' %}?v={{ pbr_cache_v }}" defer></script>
   <script src="{% static 'js/pbr-recibo-wa.js' %}?v={{ pbr_cache_v }}" defer></script>
   <script>
     (function () {

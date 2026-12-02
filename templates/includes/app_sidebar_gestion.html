@@ -20,6 +20,7 @@
 {% url 'app:parametro_mora_list' as mora_url %}
 {% url 'app:usuario_list' as usuario_list_url %}
 {% url 'app:audit_log_list' as audit_url %}
+{% url 'app:backup_hub' as backup_hub_url %}
 <section class="app-sidebar__hub app-sidebar__hub--gestion{% if sidebar_nav.gestion_active %} app-sidebar__hub--active{% endif %}" aria-label="Gestión y cartera" data-pbr-sidebar-hub>
   <header class="app-sidebar__hub-head">
     <span class="app-sidebar__hub-badge app-sidebar__hub-badge--gestion" aria-hidden="true">{% pbr_icon "clipboard" size="sm" %}</span>
@@ -110,19 +111,23 @@
       </div>
     </details>
 
-    {% if puede_gestionar_usuarios_app or puede_ver_historial_auditoria %}
+    {% if puede_gestionar_usuarios_app or puede_ver_historial_auditoria or request.user.is_superuser %}
     <details class="app-sidebar__accord app-sidebar__accord--admin" data-pbr-accord{% if sidebar_nav.open_admin %} open{% endif %}>
       <summary class="app-sidebar__accord-summary">
         <span class="app-sidebar__accord-icon app-sidebar__accord-icon--gestion" aria-hidden="true">{% pbr_icon "lock" size="sm" %}</span>
         <span class="app-sidebar__accord-label">
           Administración
-          <small class="app-sidebar__accord-sub">Usuarios · auditoría</small>
+          <small class="app-sidebar__accord-sub">Usuarios · respaldo · auditoría</small>
         </span>
         <span class="app-sidebar__accord-chevron" aria-hidden="true"></span>
       </summary>
       <div class="app-sidebar__accord-panel app-sidebar__accord-panel--nav">
         {% if puede_gestionar_usuarios_app %}
         {% include "includes/_sidebar_sub_link.html" with href=usuario_list_url label="Usuarios" icon="user" active=sidebar_nav.usuario_active stat=sidebar_stats.usuarios stat_title="Usuarios activos" %}
+        {% endif %}
+        {% if request.user.is_superuser or puede_gestionar_usuarios_app %}
+        {% include "includes/_sidebar_sub_link.html" with href=backup_hub_url label="Crear copia de seguridad" icon="shield" active=sidebar_nav.backup_active %}
+        {% include "includes/_sidebar_sub_link.html" with href=backup_hub_url label="Restaurar copia de seguridad" icon="clock" active=sidebar_nav.backup_active %}
         {% endif %}
         {% if puede_ver_historial_auditoria %}
         {% include "includes/_sidebar_sub_link.html" with href=audit_url label="Historial" icon="clipboard" active=sidebar_nav.audit_active stat=sidebar_stats.auditoria stat_title="Registros de auditoría" %}

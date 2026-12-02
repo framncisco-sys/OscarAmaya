@@ -22,8 +22,29 @@ def _es_ruta_catalogo(request) -> bool:
     return bool(match and getattr(match, "namespace", None) == "catalogo")
 
 
+from core.backup_service import days_since_latest_backup
 from core.pbr_icons import PBR_APPLE_TOUCH_SIZES, PBR_CACHE_VERSION, PBR_ICON_VERSION
 from core.temporada_navidad import construir_contexto_navidad
+from django.utils import timezone
+
+
+def _backup_reminder_context(request) -> dict:
+    """Recordatorio mensual de respaldo: solo admin autenticado, fuera del login."""
+    user = getattr(request, "user", None)
+    if not user or not user.is_authenticated or not es_superusuario_o_admin_app(user):
+        return {"mostrar": False}
+    match = getattr(request, "resolver_match", None)
+    if match and (match.url_name or "") in {"login", "backup_hub"}:
+        return {"mostrar": False}
+    dias = days_since_latest_backup()
+    # Mostrar si nunca hubo respaldo o pasaron 30+ días
+    mostrar = dias is None or dias >= 30
+    hoy = timezone.localdate()
+    return {
+        "mostrar": mostrar,
+        "dias_desde": dias,
+        "mes_clave": f"{hoy.year}-{hoy.month:02d}",
+    }
 
 
 def pbr_assets_context(request):
@@ -32,6 +53,7 @@ def pbr_assets_context(request):
         "pbr_cache_v": PBR_CACHE_VERSION,
         "pbr_apple_touch_sizes": PBR_APPLE_TOUCH_SIZES,
         "pbr_navidad": construir_contexto_navidad(request),
+        "pbr_backup_reminder": _backup_reminder_context(request),
     }
 
 

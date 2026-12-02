@@ -5,7 +5,13 @@ from django.views.generic import RedirectView
 
 from docs import views_web as docs_views
 
-from . import views_asesor_alquiler, views_contable, views_recibo_alquiler, views_web as views
+from . import (
+    views_asesor_alquiler,
+    views_backup,
+    views_contable,
+    views_recibo_alquiler,
+    views_web as views,
+)
 
 app_name = "app"
 
@@ -351,6 +357,11 @@ urlpatterns = [
         "api/inmueble/<int:inmueble_id>/estado/",
         views.api_inmueble_estado,
         name="api_inmueble_estado",
+    ),
+    path(
+        "respaldo/",
+        views_backup.backup_hub,
+        name="backup_hub",
     ),
     path("", include("audit.urls_web")),
     path("", include("usuarios.urls_web")),

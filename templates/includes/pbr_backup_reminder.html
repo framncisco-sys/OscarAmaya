@@ -1,0 +1,48 @@
+{% comment %}Recordatorio mensual elegante: crear copia de seguridad (solo admin).{% endcomment %}
+{% if pbr_backup_reminder.mostrar %}
+<div
+  class="pbr-backup-modal"
+  id="pbr-backup-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="pbr-backup-modal-title"
+  data-mes-clave="{{ pbr_backup_reminder.mes_clave }}"
+  data-dias="{{ pbr_backup_reminder.dias_desde }}"
+  hidden
+>
+  <div class="pbr-backup-modal__backdrop" data-backup-modal-close></div>
+  <div class="pbr-backup-modal__card">
+    <div class="pbr-backup-modal__glow" aria-hidden="true"></div>
+    <button type="button" class="pbr-backup-modal__close" data-backup-modal-close aria-label="Cerrar">×</button>
+
+    <div class="pbr-backup-modal__icon" aria-hidden="true">
+      <svg viewBox="0 0 64 64" focusable="false">
+        <circle cx="32" cy="32" r="28" fill="rgba(0,51,102,0.08)" stroke="#003366" stroke-width="1.6"/>
+        <path d="M20 28h24v18a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V28Z" fill="none" stroke="#003366" stroke-width="2.2"/>
+        <path d="M24 28V22a8 8 0 0 1 16 0v6" fill="none" stroke="#003366" stroke-width="2.2"/>
+        <path d="M32 36v8M28 40h8" stroke="#c9a227" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <p class="pbr-backup-modal__badge">Respaldo mensual recomendado</p>
+    <h2 id="pbr-backup-modal-title" class="pbr-backup-modal__title">Proteja la información del sistema</h2>
+    <p class="pbr-backup-modal__text">
+      {% if pbr_backup_reminder.dias_desde is None %}
+      Aún no hay una copia de seguridad reciente en el servidor.
+      {% else %}
+      Han pasado <strong>{{ pbr_backup_reminder.dias_desde }} día(s)</strong> desde el último respaldo.
+      {% endif %}
+      Crear una copia ahora guarda la base de datos y los archivos media sin borrar nada.
+    </p>
+
+    <div class="pbr-backup-modal__actions">
+      <a href="{% url 'app:backup_hub' %}" class="pbr-backup-modal__btn pbr-backup-modal__btn--primary">
+        Crear copia de seguridad
+      </a>
+      <button type="button" class="pbr-backup-modal__btn pbr-backup-modal__btn--ghost" data-backup-modal-snooze>
+        Recordar más tarde
+      </button>
+    </div>
+  </div>
+</div>
+{% endif %}

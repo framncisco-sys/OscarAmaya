@@ -166,6 +166,7 @@ _ADMIN = frozenset(
         "usuario_roles_manual",
         "audit_log_list",
         "audit_log_detail",
+        "backup_hub",
     }
 )
 
@@ -302,4 +303,5 @@ def build_sidebar_nav(url_name: str | None, *, pago_concepto: str | None = None)
             "usuario_roles_manual",
         },
         "audit_active": u in {"audit_log_list", "audit_log_detail"},
+        "backup_active": u == "backup_hub",
     }

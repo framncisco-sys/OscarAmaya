@@ -32,7 +32,11 @@ echo "========================================"
 echo " RESTAURAR desde: ${TARGET}"
 echo "========================================"
 echo "Esto reemplazará la base de datos y media/ actuales."
-read -r -p "Escriba RESTAURAR para continuar: " CONFIRM
+# Confirmación: variable de entorno (web) o prompt interactivo (SSH).
+CONFIRM="${PBR_CONFIRM:-}"
+if [[ -z "${CONFIRM}" ]]; then
+  read -r -p "Escriba RESTAURAR para continuar: " CONFIRM
+fi
 if [[ "${CONFIRM}" != "RESTAURAR" ]]; then
   echo "Cancelado."
   exit 1

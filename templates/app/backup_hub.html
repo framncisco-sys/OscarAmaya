@@ -1,0 +1,108 @@
+{% extends "app/base_app.html" %}
+{% block title %}{{ page_title }} | {{ marca_portal.nombre }}{% endblock %}
+
+{% block app_content %}
+<header class="page-toolbar">
+  <div class="page-toolbar__intro">
+    <h1 class="page-title">Copias de seguridad</h1>
+    <p class="page-toolbar__meta">
+      Respalde base de datos y archivos media sin borrar información.
+      Se recomienda una copia al menos una vez al mes.
+    </p>
+  </div>
+</header>
+
+{% if backup_urgente %}
+<section class="card pbr-card--warn" style="margin-bottom:1.1rem;" role="status">
+  <p style="margin:0;">
+    {% if days_since_backup is None %}
+    <strong>Aún no hay respaldos registrados en el servidor.</strong>
+    {% else %}
+    <strong>Han pasado {{ days_since_backup }} día(s)</strong> desde el último respaldo.
+    {% endif %}
+    Cree una copia ahora para proteger la información.
+  </p>
+</section>
+{% elif days_since_backup is not None %}
+<section class="card pbr-card--info" style="margin-bottom:1.1rem;" role="status">
+  <p style="margin:0;">Último respaldo hace <strong>{{ days_since_backup }}</strong> día(s).</p>
+</section>
+{% endif %}
+
+<section class="card" style="margin-bottom:1.25rem;">
+  <h2 class="page-title" style="font-size:1.05rem;margin:0 0 0.55rem;">Crear copia de seguridad</h2>
+  <p class="muted" style="margin:0 0 1rem;">
+    Genera un dump de PostgreSQL + carpeta media en el servidor
+    (<code>/var/backups/oscaramaya/</code>). No modifica ni borra datos actuales.
+  </p>
+  <form method="post" data-pbr-offline="skip">
+    {% csrf_token %}
+    <input type="hidden" name="accion" value="crear">
+    <button type="submit" class="btn-primary" onclick="this.disabled=true;this.form.submit();">
+      Crear copia ahora
+    </button>
+  </form>
+</section>
+
+<section class="card" style="margin-bottom:1.25rem;">
+  <h2 class="page-title" style="font-size:1.05rem;margin:0 0 0.55rem;">Respaldos disponibles</h2>
+  {% if backups %}
+  <div class="data-panel">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Fecha (UTC)</th>
+          <th>Tamaño</th>
+          <th>Contenido</th>
+          <th>Commit</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in backups %}
+        <tr>
+          <td><strong>{{ b.name }}</strong></td>
+          <td>{{ b.size_label }}</td>
+          <td>
+            {% if b.has_db %}BD{% else %}—{% endif %}
+            {% if b.has_media %}· Media{% endif %}
+          </td>
+          <td class="muted">{% if b.git_commit %}{{ b.git_commit }}{% else %}—{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted" style="margin:0;">No hay respaldos aún.</p>
+  {% endif %}
+</section>
+
+{% if backups %}
+<section class="card" style="border-color:#fecaca;">
+  <h2 class="page-title" style="font-size:1.05rem;margin:0 0 0.55rem;color:#991b1b;">Restaurar una copia</h2>
+  <p class="muted" style="margin:0 0 0.85rem;">
+    <strong>Atención:</strong> esto reemplaza la base de datos y los archivos media actuales
+    por el contenido del respaldo seleccionado. Use solo si está seguro.
+  </p>
+  <form method="post" class="form-stack" data-pbr-offline="skip" onsubmit="return confirm('¿Confirma restaurar este respaldo? Se reemplazarán los datos actuales.');">
+    {% csrf_token %}
+    <input type="hidden" name="accion" value="restaurar">
+    <label class="form-field">
+      <span>Respaldo a restaurar</span>
+      <select name="backup_name" required>
+        {% for b in backups %}
+        <option value="{{ b.name }}">{{ b.name }} · {{ b.size_label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="form-field">
+      <span>Escriba <strong>RESTAURAR</strong> para confirmar</span>
+      <input type="text" name="confirm" autocomplete="off" spellcheck="false" required placeholder="RESTAURAR">
+    </label>
+    <button type="submit" class="btn-secondary" style="border-color:#b91c1c;color:#b91c1c;">
+      Restaurar copia seleccionada
+    </button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}
