@@ -119,9 +119,16 @@
     var input = document.getElementById("pbr-sidebar-search");
     var clearBtn = document.getElementById("pbr-sidebar-search-clear");
     var root = document.getElementById("pbr-sidebar-modules");
-    if (!toggle || !panel || !input || !root) return;
+    if (!panel || !input || !root) return;
+    var alwaysOpen = panel.classList.contains("app-sidebar__search-panel--open");
 
     function setOpen(open) {
+      if (alwaysOpen) {
+        panel.hidden = false;
+        if (toggle) toggle.setAttribute("aria-expanded", "true");
+        return;
+      }
+      if (!toggle) return;
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
       panel.hidden = !open;
       toggle.classList.toggle("is-open", open);
@@ -180,9 +187,11 @@
       if (clearBtn) clearBtn.hidden = !needle;
     }
 
-    toggle.addEventListener("click", function () {
-      setOpen(panel.hidden);
-    });
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        setOpen(panel.hidden);
+      });
+    }
 
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
@@ -201,10 +210,13 @@
       if (e.key === "Escape") {
         input.value = "";
         filterNav("");
-        setOpen(false);
-        toggle.focus();
+        if (!alwaysOpen) setOpen(false);
+        if (toggle && !toggle.hidden) toggle.focus();
+        else input.blur();
       }
     });
+
+    if (alwaysOpen) setOpen(true);
 
     document.addEventListener("keydown", function (e) {
       if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;

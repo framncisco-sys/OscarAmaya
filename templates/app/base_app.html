@@ -26,17 +26,19 @@
     </div>
     {% endif %}
 
-    <div class="app-sidebar__toolbar">
-      <button type="button" class="app-sidebar__search-toggle" id="pbr-sidebar-search-toggle" aria-expanded="false" aria-controls="pbr-sidebar-search-panel">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
-        <span>Buscar en el menú</span>
+    <div class="app-sidebar__toolbar app-sidebar__toolbar--compact">
+      <div class="app-sidebar__search-panel app-sidebar__search-panel--open" id="pbr-sidebar-search-panel">
+        <label class="visually-hidden" for="pbr-sidebar-search">Buscar en el menú</label>
+        <span class="app-sidebar__search-lead" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+        </span>
+        <input type="search" id="pbr-sidebar-search" class="app-sidebar__search-input" placeholder="Buscar en el menú…" autocomplete="off" spellcheck="false">
         <kbd class="app-sidebar__search-kbd" aria-hidden="true">/</kbd>
-      </button>
-      <div class="app-sidebar__search-panel" id="pbr-sidebar-search-panel" hidden>
-        <label class="visually-hidden" for="pbr-sidebar-search">Filtrar opciones del menú</label>
-        <input type="search" id="pbr-sidebar-search" class="app-sidebar__search-input" placeholder="Escriba para filtrar…" autocomplete="off" spellcheck="false">
         <button type="button" class="app-sidebar__search-clear" id="pbr-sidebar-search-clear" hidden aria-label="Limpiar búsqueda">×</button>
       </div>
+      <button type="button" class="app-sidebar__search-toggle" id="pbr-sidebar-search-toggle" aria-expanded="true" aria-controls="pbr-sidebar-search-panel" hidden>
+        <span>Buscar</span>
+      </button>
     </div>
 
     <div class="app-sidebar__scroll" id="pbr-sidebar-modules">

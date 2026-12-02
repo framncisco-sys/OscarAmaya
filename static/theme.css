@@ -3830,6 +3830,10 @@ html[data-pbr-reduced-motion="1"] .app-sidebar__session-avatar-dot {
   margin-top: 0.65rem;
 }
 
+.app-sidebar__session-actions[hidden] {
+  display: none !important;
+}
+
 .app-sidebar__session-logout {
   grid-column: 1 / -1;
   margin: 0;
