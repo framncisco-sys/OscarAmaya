@@ -13,12 +13,12 @@
   --pbr-xmas-burgundy: #7f1d1d;
 }
 
-/* ——— 1. Cabecera profesional: franja + guirnalda + Corona de Adviento ——— */
+/* ——— 1. Cabecera Winter Luxury: guirnalda foto + luces on/off + corona ——— */
 body.pbr-navidad-on .app-header {
   position: relative;
-  padding-top: 3.4rem;
+  padding-top: 5.6rem;
   background:
-    linear-gradient(180deg, #f4efe3 0%, #fbfaf7 22%, #ffffff 48%, #ffffff 100%);
+    linear-gradient(180deg, #efe6d6 0%, #fbfaf7 28%, #ffffff 55%, #ffffff 100%);
   border-bottom: 1px solid rgba(212, 175, 55, 0.38);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.85) inset,
@@ -26,124 +26,118 @@ body.pbr-navidad-on .app-header {
   overflow: visible;
 }
 
-.pbr-navidad-header-band {
+.pbr-xmas-top {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 46px;
-  pointer-events: none;
-  z-index: 2;
-  background:
-    linear-gradient(180deg, rgba(7, 30, 56, 0.06) 0%, transparent 100%);
-}
-
-.pbr-navidad-garland {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 42px;
+  height: 110px;
   pointer-events: none;
   z-index: 3;
-  overflow: visible;
-  filter: drop-shadow(0 3px 6px rgba(6, 32, 24, 0.18));
+  overflow: hidden;
 }
 
-.pbr-navidad-garland__svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+.pbr-xmas-top__garland {
+  position: absolute;
+  inset: 0;
+  background-position: center 28%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(1.1) contrast(1.05);
 }
 
-.pbr-navidad-bulb {
-  animation: pbrBulbTwinkle 3.4s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
+.pbr-xmas-top__garland::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgba(239, 230, 214, 0.35) 72%, #efe6d6 100%);
 }
 
-.pbr-navidad-bulb--a { animation-delay: 0s; }
-.pbr-navidad-bulb--b { animation-delay: 1.1s; }
-.pbr-navidad-bulb--c { animation-delay: 2.15s; }
-
-@keyframes pbrBulbTwinkle {
-  0%, 100% { opacity: 0.72; }
-  50% { opacity: 1; }
+/* Luces que se encienden y apagan (overlay animado) */
+.pbr-xmas-lights {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
 }
 
-/* Corona de Adviento: placa integrada (no sticker) */
-.pbr-adviento-wreath {
+.pbr-xmas-light {
+  position: absolute;
+  top: 38%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7d1 0%, #f5c84a 45%, rgba(201, 138, 18, 0) 72%);
+  box-shadow: 0 0 10px 3px rgba(245, 200, 74, 0.75), 0 0 22px 6px rgba(255, 247, 209, 0.35);
+  animation: pbrLightBlink 2.4s ease-in-out infinite;
+}
+
+.pbr-xmas-light--a { animation-duration: 2.1s; animation-delay: 0s; }
+.pbr-xmas-light--b { animation-duration: 2.8s; animation-delay: 0.7s; top: 48%; }
+.pbr-xmas-light--c { animation-duration: 3.2s; animation-delay: 1.3s; top: 32%; }
+
+@keyframes pbrLightBlink {
+  0%, 100% { opacity: 0.25; transform: scale(0.75); filter: brightness(0.7); }
+  40% { opacity: 1; transform: scale(1.15); filter: brightness(1.35); }
+  55% { opacity: 0.35; transform: scale(0.85); filter: brightness(0.8); }
+  75% { opacity: 1; transform: scale(1.1); filter: brightness(1.25); }
+}
+
+.pbr-xmas-wreath {
   position: absolute;
   left: 50%;
-  top: 0.55rem;
+  top: 0.45rem;
   transform: translateX(-50%);
-  z-index: 5;
+  z-index: 6;
   pointer-events: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-.pbr-adviento-wreath__plate {
+.pbr-xmas-wreath__plate {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.15rem;
-  padding: 0.2rem 0.85rem 0.35rem;
-  border-radius: 16px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 244, 234, 0.88) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.42);
-  box-shadow:
-    0 8px 22px rgba(7, 30, 56, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(6px);
+  width: min(320px, 72vw);
+  padding: 0.35rem 0.7rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  box-shadow: 0 14px 34px rgba(7, 30, 56, 0.14), inset 0 1px 0 #fff;
+  backdrop-filter: blur(10px);
+  animation: pbrWreathFloat 4.8s ease-in-out infinite;
 }
 
-.pbr-adviento-wreath__svg {
-  width: 188px;
-  height: 78px;
+@keyframes pbrWreathFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.pbr-xmas-wreath__img {
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: 999px;
   display: block;
 }
 
-.pbr-adviento-wreath__caption {
-  max-width: 220px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+.pbr-xmas-wreath__caption {
+  max-width: 100%;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #5c4a1f;
+  color: #6b5420;
   text-align: center;
-  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.pbr-adviento-flame {
-  transform-box: fill-box;
-  transform-origin: 50% 90%;
-  animation: pbrFlameFlicker 2.1s ease-in-out infinite;
-}
-
-.pbr-adviento-flame--2 { animation-delay: 0.45s; animation-duration: 2.4s; }
-.pbr-adviento-flame--3 { animation-delay: 0.2s; animation-duration: 1.9s; }
-.pbr-adviento-flame--4 { animation-delay: 0.75s; animation-duration: 2.3s; }
-
-.pbr-adviento-halo {
-  animation: pbrHaloPulse 2.4s ease-in-out infinite;
-}
-
-@keyframes pbrFlameFlicker {
-  0%, 100% { transform: scaleY(1) skewX(0deg); opacity: 0.95; }
-  35% { transform: scaleY(1.09) skewX(-3deg); opacity: 1; }
-  70% { transform: scaleY(0.94) skewX(2.5deg); opacity: 0.9; }
-}
-
-@keyframes pbrHaloPulse {
-  0%, 100% { opacity: 0.65; }
-  50% { opacity: 1; }
-}
+/* Compat: selectores antiguos no rompen si quedan referencias */
+.pbr-navidad-garland,
+.pbr-adviento-wreath,
+.pbr-navidad-header-band { display: none !important; }
 
 /* ——— 2. Menú lateral católico romano (navy + oro + nieve + arbolitos) ———
    Como el mockup: presencia elegante, hubs blancos legibles sobre navy. */
@@ -811,18 +805,14 @@ body.pbr-navidad-on.app-body--login .login-panel {
 /* ——— 6. Ajustes responsivos para Móvil y Tablet ——— */
 @media (max-width: 1023px) {
   body.pbr-navidad-on .app-header {
-    padding-top: 3rem;
+    padding-top: 4.6rem;
   }
 
-  .pbr-adviento-wreath__svg {
-    width: 156px;
-    height: 64px;
-  }
+  .pbr-xmas-top { height: 88px; }
 
-  .pbr-adviento-wreath__caption {
-    font-size: 0.56rem;
-    max-width: 170px;
-  }
+  .pbr-xmas-wreath__plate { width: min(250px, 68vw); }
+  .pbr-xmas-wreath__img { height: 84px; }
+  .pbr-xmas-wreath__caption { font-size: 0.54rem; }
 
   .pbr-navidad-banner {
     grid-template-columns: 1fr;
@@ -849,12 +839,19 @@ body.pbr-navidad-on.app-body--login .login-panel {
 
 @media (max-width: 639px) {
   body.pbr-navidad-on .app-header {
-    padding-top: 2.55rem;
+    padding-top: 4.1rem;
   }
 
-  .pbr-navidad-garland {
-    height: 28px;
+  .pbr-xmas-top { height: 72px; }
+  .pbr-xmas-light { width: 7px; height: 7px; margin-left: -3.5px; }
+
+  .pbr-xmas-wreath { top: 0.2rem; }
+  .pbr-xmas-wreath__plate {
+    width: min(200px, 78vw);
+    padding: 0.2rem 0.45rem 0.3rem;
   }
+  .pbr-xmas-wreath__img { height: 64px; }
+  .pbr-xmas-wreath__caption { font-size: 0.5rem; letter-spacing: 0.04em; }
 
   .pbr-navidad-sidebar-tree {
     width: 26px;
@@ -864,24 +861,10 @@ body.pbr-navidad-on.app-body--login .login-panel {
   .pbr-navidad-sidebar-tree--l { bottom: 96px; }
   .pbr-navidad-sidebar-tree--r { bottom: 96px; }
 
-  .pbr-adviento-wreath {
-    top: 0.2rem;
-    transform: translateX(-50%);
+  html[data-pbr-class="mobile"] body.pbr-navidad-on .app-header {
+    padding-top: 3.8rem;
   }
-
-  .pbr-adviento-wreath__plate {
-    padding: 0.1rem 0.45rem 0.2rem;
-    border-radius: 12px;
-  }
-
-  .pbr-adviento-wreath__svg {
-    width: 126px;
-    height: 52px;
-  }
-
-  .pbr-adviento-wreath__caption {
-    display: none;
-  }
+}
 
   .pbr-navidad-banner {
     padding: 0.85rem 0.9rem;
@@ -917,6 +900,8 @@ html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar {
 
 /* Respeto por preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
+  .pbr-xmas-light,
+  .pbr-xmas-wreath__plate,
   .pbr-navidad-bulb,
   .pbr-adviento-flame,
   .pbr-adviento-halo,

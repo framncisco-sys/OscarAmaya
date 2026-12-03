@@ -126,8 +126,8 @@
         {% include "includes/_sidebar_sub_link.html" with href=usuario_list_url label="Usuarios" icon="user" active=sidebar_nav.usuario_active stat=sidebar_stats.usuarios stat_title="Usuarios activos" %}
         {% endif %}
         {% if request.user.is_superuser or puede_gestionar_usuarios_app %}
-        {% include "includes/_sidebar_sub_link.html" with href=backup_hub_url label="Crear copia de seguridad" icon="shield" active=sidebar_nav.backup_active %}
-        {% include "includes/_sidebar_sub_link.html" with href=backup_hub_url label="Restaurar copia de seguridad" icon="clock" active=sidebar_nav.backup_active %}
+        {% include "includes/_sidebar_sub_link.html" with href=backup_hub_url|add:"#crear-copia" label="Crear copia de seguridad" icon="shield" active=sidebar_nav.backup_active %}
+        {% include "includes/_sidebar_sub_link.html" with href=backup_hub_url|add:"#restaurar-copia" label="Restaurar copia de seguridad" icon="clock" active=sidebar_nav.backup_active %}
         {% endif %}
         {% if puede_ver_historial_auditoria %}
         {% include "includes/_sidebar_sub_link.html" with href=audit_url label="Historial" icon="clipboard" active=sidebar_nav.audit_active stat=sidebar_stats.auditoria stat_title="Registros de auditoría" %}

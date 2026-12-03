@@ -223,9 +223,6 @@
       var badge = document.querySelector(".pbr-navidad-sidebar-badge");
       var bannerTitle = document.querySelector(".pbr-navidad-banner__title");
       var modalTitle = document.getElementById("pbr-navidad-modal-title");
-      var garland = document.querySelector(".pbr-navidad-garland");
-      var wreathSvg = document.querySelector(".pbr-adviento-wreath__svg");
-      var plate = document.querySelector(".pbr-adviento-wreath__plate");
       var header = document.getElementById("pbr-app-header");
       var cs = sidebar ? window.getComputedStyle(sidebar) : null;
       var hcs = header ? window.getComputedStyle(header) : null;
@@ -234,26 +231,23 @@
         headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
         body: JSON.stringify({
           sessionId: "f90248",
-          runId: "header-pro-v95",
-          hypothesisId: "H1-H5",
+          runId: "xmas-lights-v96",
+          hypothesisId: "LIGHTS",
           location: "pbr-navidad.js:init",
-          message: "header quality probe",
+          message: "luxury header + lights probe",
           data: {
             bodyOn: document.body.classList.contains("pbr-navidad-on"),
-            band: !!document.querySelector(".pbr-navidad-header-band"),
-            garlandH: garland ? Math.round(garland.getBoundingClientRect().height) : 0,
-            bulbGroups: document.querySelectorAll(".pbr-navidad-bulb").length,
-            wreathW: wreathSvg ? Math.round(wreathSvg.getBoundingClientRect().width) : 0,
-            wreathH: wreathSvg ? Math.round(wreathSvg.getBoundingClientRect().height) : 0,
-            hasPlate: !!plate,
-            caption: !!(document.querySelector(".pbr-adviento-wreath__caption")),
+            garlandPhoto: !!document.querySelector(".pbr-xmas-top__garland"),
+            lights: document.querySelectorAll(".pbr-xmas-light").length,
+            wreathImg: !!document.querySelector(".pbr-xmas-wreath__img"),
+            wreathCaption: !!(document.querySelector(".pbr-xmas-wreath__caption")),
             headerPadTop: hcs ? hcs.paddingTop : null,
-            headerBg: hcs ? (hcs.backgroundImage || hcs.backgroundColor || "").slice(0, 120) : null,
             badgeText: badge ? (badge.textContent || "").replace(/\s+/g, " ").trim() : null,
             bannerTitle: bannerTitle ? (bannerTitle.textContent || "").trim() : null,
             modalTitle: modalTitle ? (modalTitle.textContent || "").trim() : null,
             sidebarBg: cs ? (cs.backgroundImage || cs.backgroundColor || "").slice(0, 120) : null,
             snow: !!document.getElementById("pbr-navidad-menu-snow"),
+            isMobile: document.documentElement.getAttribute("data-pbr-class") === "mobile",
           },
           timestamp: Date.now(),
         }),
