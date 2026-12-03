@@ -308,6 +308,9 @@
     // #region agent log
     (function(){var r=toggle&&toggle.getBoundingClientRect();var s=toggle&&getComputedStyle(toggle);fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"f90248"},body:JSON.stringify({sessionId:"f90248",runId:"mobile-menu-pre-fix",hypothesisId:"H3",location:"pbr-sidebar.js:toggle-ready",message:"menu toggle rendered",data:{toggleFound:!!toggle,headerFound:!!headerInner,display:s&&s.display,visibility:s&&s.visibility,opacity:s&&s.opacity,rect:r&&{x:r.x,y:r.y,width:r.width,height:r.height},headerChildren:headerInner&&headerInner.children.length},timestamp:Date.now()})}).catch(function(){});})();
     // #endregion
+    // #region agent log
+    (function(){var r=toggle&&toggle.getBoundingClientRect();var s=toggle&&getComputedStyle(toggle);var topEl=r&&document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"f90248"},body:JSON.stringify({sessionId:"f90248",runId:"mobile-menu-layer-v107",hypothesisId:"H8-H9",location:"pbr-sidebar.js:toggle-layer",message:"menu toggle stacking probe",data:{position:s&&s.position,zIndex:s&&s.zIndex,pointerEvents:s&&s.pointerEvents,topElement:topEl&&{id:topEl.id||"",className:String(topEl.className&&topEl.className.baseVal||topEl.className||""),tag:topEl.tagName},rect:r&&{x:r.x,y:r.y,width:r.width,height:r.height}},timestamp:Date.now()})}).catch(function(){});})();
+    // #endregion
 
     function closeNav() {
       setOpen(false);

@@ -5106,7 +5106,7 @@ html[data-pbr-class="mobile"] .app-sidebar {
   max-height: 100dvh;
   height: 100dvh;
   margin: 0;
-  z-index: 420;
+  z-index: 12000;
   transform: translateX(-105%);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   overflow-x: hidden;
@@ -5174,7 +5174,7 @@ html.app-nav-open[data-pbr-class="mobile"] body.app-body:not(.app-body--login) .
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 410;
+  z-index: 11990;
   background: rgba(15, 23, 42, 0.45);
   border: 0;
   padding: 0;
@@ -5215,7 +5215,21 @@ body.app-nav-open .app-nav-backdrop {
 }
 
 html[data-pbr-class="mobile"] .app-menu-toggle {
-  display: inline-flex;
+  display: inline-flex !important;
+  position: fixed !important;
+  top: max(0.55rem, env(safe-area-inset-top)) !important;
+  left: max(0.55rem, env(safe-area-inset-left)) !important;
+  z-index: 12020 !important;
+  min-width: 46px;
+  min-height: 44px;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(145deg, #0b3158, #071e38);
+  border: 1px solid rgba(212, 175, 55, 0.72);
+  box-shadow:
+    0 8px 24px rgba(7, 30, 56, 0.38),
+    0 0 0 2px rgba(255, 255, 255, 0.78);
+  isolation: isolate;
 }
 
 html[data-pbr-class="computer"] .app-menu-toggle,
