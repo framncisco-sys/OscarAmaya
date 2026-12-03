@@ -242,6 +242,18 @@ body.pbr-navidad-on .app-sidebar__brand-chip-name {
 
 .app-sidebar__toolbar--compact { margin: 0; }
 
+/* Un solo buscador: oculta el botón "Buscar" duplicado (móvil) */
+body.pbr-navidad-on .app-sidebar__search-toggle,
+body.pbr-navidad-on #pbr-sidebar-search-toggle {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
 .app-sidebar__search-panel--open {
   display: flex;
   align-items: center;

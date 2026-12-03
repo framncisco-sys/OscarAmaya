@@ -37,18 +37,51 @@
     var rafId = null;
 
     function createFlake(randomY) {
-      var layer = Math.random(); // 0..1 profundidad
+      var layer = Math.random();
       return {
         x: Math.random() * Math.max(width, 220),
-        y: randomY ? Math.random() * Math.max(height, 400) : -8 - Math.random() * 20,
-        r: 1.0 + layer * 2.1,
-        vy: 0.28 + layer * 0.68,
-        vx: (Math.random() - 0.5) * 0.28,
-        swayAmp: 0.25 + layer * 0.55,
+        y: randomY ? Math.random() * Math.max(height, 400) : -12 - Math.random() * 28,
+        r: 1.6 + layer * 3.4,
+        vy: 0.22 + layer * 0.75,
+        vx: (Math.random() - 0.5) * 0.35,
+        swayAmp: 0.3 + layer * 0.65,
         swayFreq: 0.008 + Math.random() * 0.014,
         phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI,
+        vr: -0.012 + Math.random() * 0.024,
         alpha: 0.55 + layer * 0.42,
       };
+    }
+
+    function drawCrystal(f) {
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.rot);
+      ctx.globalAlpha = f.alpha;
+      ctx.strokeStyle = "#ffffff";
+      ctx.fillStyle = "rgba(255,255,255,0.95)";
+      ctx.lineWidth = Math.max(0.7, f.r * 0.16);
+      ctx.shadowColor = "rgba(255,255,255,0.9)";
+      ctx.shadowBlur = 4 + f.r * 0.8;
+      for (var a = 0; a < 6; a++) {
+        var ang = (a * Math.PI) / 3;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(ang) * f.r, Math.sin(ang) * f.r);
+        ctx.stroke();
+        var bx = Math.cos(ang) * f.r * 0.55;
+        var by = Math.sin(ang) * f.r * 0.55;
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(ang + 0.75) * f.r * 0.3, by + Math.sin(ang + 0.75) * f.r * 0.3);
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(ang - 0.75) * f.r * 0.3, by + Math.sin(ang - 0.75) * f.r * 0.3);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(0.7, f.r * 0.14), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
     function resize() {
@@ -62,7 +95,7 @@
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var targetCount = Math.min(88, Math.max(40, Math.round((width * height) / 3600)));
+      var targetCount = Math.min(70, Math.max(28, Math.round((width * height) / 5200)));
       while (flakes.length < targetCount) {
         flakes.push(createFlake(true));
       }
@@ -76,11 +109,7 @@
       if (!width || !height) return;
       ctx.clearRect(0, 0, width, height);
       for (var i = 0; i < flakes.length; i++) {
-        var f = flakes[i];
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 255, 255, " + f.alpha.toFixed(2) + ")";
-        ctx.fill();
+        drawCrystal(flakes[i]);
       }
     }
 
@@ -100,18 +129,16 @@
           var f = flakes[i];
           f.y += f.vy;
           f.x += f.vx + Math.sin(tick * f.swayFreq + f.phase) * f.swayAmp;
+          f.rot += f.vr;
 
-          if (f.y > height + 8) {
-            f.y = -6;
+          if (f.y > height + 12) {
+            f.y = -10;
             f.x = Math.random() * width;
           }
-          if (f.x < -8) f.x = width + 6;
-          if (f.x > width + 8) f.x = -6;
+          if (f.x < -12) f.x = width + 8;
+          if (f.x > width + 12) f.x = -8;
 
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(255, 255, 255, " + f.alpha.toFixed(2) + ")";
-          ctx.fill();
+          drawCrystal(f);
         }
       }
       rafId = window.requestAnimationFrame(step);

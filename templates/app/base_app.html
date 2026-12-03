@@ -33,9 +33,7 @@
         <kbd class="app-sidebar__search-kbd" aria-hidden="true">/</kbd>
         <button type="button" class="app-sidebar__search-clear" id="pbr-sidebar-search-clear" hidden aria-label="Limpiar búsqueda">×</button>
       </div>
-      <button type="button" class="app-sidebar__search-toggle" id="pbr-sidebar-search-toggle" aria-expanded="true" aria-controls="pbr-sidebar-search-panel" hidden>
-        <span>Buscar</span>
-      </button>
+      {# Un solo buscador visible: el toggle duplicaba "Buscar" en móvil #}
     </div>
 
     <div class="app-sidebar__scroll" id="pbr-sidebar-modules">
