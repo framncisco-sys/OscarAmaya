@@ -222,21 +222,73 @@
     (function () {
       var swUrl = "{% url 'pbr_service_worker' %}";
       var cacheV = "{{ pbr_cache_v }}";
+      var reloadKey = "pbr_cache_reload_" + cacheV;
+      var prev = null;
       try {
-        var prev = localStorage.getItem("pbr_cache_v");
-        if (prev && prev !== cacheV && "serviceWorker" in navigator) {
-          navigator.serviceWorker.getRegistrations().then(function (regs) {
-            regs.forEach(function (r) {
-              r.unregister();
-            });
-          });
-          if ("caches" in window) {
-            caches.keys().then(function (keys) {
-              keys.forEach(function (k) {
-                if (k.indexOf("pbr-") === 0) caches.delete(k);
-              });
-            });
+        prev = localStorage.getItem("pbr_cache_v");
+      } catch (e) {}
+      // #region agent log
+      try {
+        fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
+          body: JSON.stringify({
+            sessionId: "f90248",
+            runId: "force-v99",
+            hypothesisId: "PWA-STALE",
+            location: "base.html:sw-boot",
+            message: "cache boot",
+            data: {
+              cacheV: cacheV,
+              prev: prev,
+              willForceReload: !!(prev && prev !== cacheV),
+              sw: "serviceWorker" in navigator,
+              online: navigator.onLine,
+            },
+            timestamp: Date.now(),
+          }),
+        }).catch(function () {});
+      } catch (e) {}
+      // #endregion
+      try {
+        if (prev && prev !== cacheV) {
+          var tasks = [];
+          if ("serviceWorker" in navigator) {
+            tasks.push(
+              navigator.serviceWorker.getRegistrations().then(function (regs) {
+                return Promise.all(regs.map(function (r) { return r.unregister(); }));
+              })
+            );
           }
+          if ("caches" in window) {
+            tasks.push(
+              caches.keys().then(function (keys) {
+                return Promise.all(
+                  keys
+                    .filter(function (k) { return k.indexOf("pbr-") === 0; })
+                    .map(function (k) { return caches.delete(k); })
+                );
+              })
+            );
+          }
+          Promise.all(tasks)
+            .catch(function () {})
+            .then(function () {
+              try {
+                localStorage.setItem("pbr_cache_v", cacheV);
+              } catch (e2) {}
+              try {
+                if (!sessionStorage.getItem(reloadKey)) {
+                  sessionStorage.setItem(reloadKey, "1");
+                  window.location.reload(true);
+                  return;
+                }
+              } catch (e3) {
+                window.location.reload();
+                return;
+              }
+            });
+          return;
         }
         localStorage.setItem("pbr_cache_v", cacheV);
       } catch (e) {}

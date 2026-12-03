@@ -41,8 +41,8 @@
       return {
         x: Math.random() * Math.max(width, 220),
         y: randomY ? Math.random() * Math.max(height, 400) : -12 - Math.random() * 28,
-        r: 1.6 + layer * 3.4,
-        vy: 0.22 + layer * 0.75,
+        r: 2.4 + layer * 5.2,
+        vy: 0.28 + layer * 0.95,
         vx: (Math.random() - 0.5) * 0.35,
         swayAmp: 0.3 + layer * 0.65,
         swayFreq: 0.008 + Math.random() * 0.014,
@@ -95,7 +95,7 @@
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var targetCount = Math.min(70, Math.max(28, Math.round((width * height) / 5200)));
+      var targetCount = Math.min(110, Math.max(42, Math.round((width * height) / 3800)));
       while (flakes.length < targetCount) {
         flakes.push(createFlake(true));
       }
@@ -155,11 +155,15 @@
     }
     window.addEventListener("resize", resize);
 
-    // En móvil el drawer puede abrirse después; recalcular cuando cambie la clase
+    // En móvil el drawer puede abrirse después; recalcular tamaño real del menú
     var mo = new MutationObserver(function () {
-      window.setTimeout(resize, 120);
+      window.setTimeout(resize, 80);
+      window.setTimeout(resize, 260);
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    if (sidebar) {
+      mo.observe(sidebar, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
+    }
 
     if (prefersReducedMotion()) {
       drawStatic();
@@ -258,20 +262,26 @@
         headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
         body: JSON.stringify({
           sessionId: "f90248",
-          runId: "force-v98",
-          hypothesisId: "CACHE-SNOW",
+          runId: "force-v99",
+          hypothesisId: "PWA-STALE",
           location: "pbr-navidad.js:init",
-          message: "force update probe crystals + single search",
+          message: "force update probe v99 crystals + single search",
           data: {
-            cacheHint: "98",
+            cacheHint: "99",
+            metaCache: (document.querySelector('meta[name="pbr-cache-v"]') || {}).content || null,
             bodyOn: document.body.classList.contains("pbr-navidad-on"),
             dualSearchGone: !document.getElementById("pbr-sidebar-search-toggle"),
+            searchBars: document.querySelectorAll(".app-sidebar__search-panel, .app-sidebar__search-toggle").length,
             hubs: document.querySelectorAll(".app-sidebar__hub").length,
             backupCrear: !!document.querySelector('a[href*="crear-copia"]'),
             backupRest: !!document.querySelector('a[href*="restaurar-copia"]'),
             badgeText: badge ? (badge.textContent || "").replace(/\s+/g, " ").trim() : null,
             lights: document.querySelectorAll(".pbr-xmas-light").length,
             snow: !!document.getElementById("pbr-navidad-menu-snow"),
+            snowSize: (function () {
+              var c = document.getElementById("pbr-navidad-menu-snow");
+              return c ? { w: c.width, h: c.height } : null;
+            })(),
             crystals: true,
             isMobile: document.documentElement.getAttribute("data-pbr-class") === "mobile",
             sidebarBg: cs ? (cs.backgroundImage || cs.backgroundColor || "").slice(0, 100) : null,
