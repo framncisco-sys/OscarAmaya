@@ -5110,21 +5110,38 @@ html[data-pbr-class="mobile"] .app-sidebar {
   transform: translateX(-105%);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   overflow-x: hidden;
-  overflow-y: scroll;
-  -webkit-overflow-scrolling: touch;
+  overflow-y: hidden;
   border-radius: 0;
   border-left: none;
   border-right: 1px solid var(--pbr-border-light);
   box-shadow: 8px 0 28px rgba(15, 23, 42, 0.18);
-  padding: max(0.65rem, env(safe-area-inset-top)) 0.7rem max(5.5rem, calc(env(safe-area-inset-bottom) + 4rem));
+  padding: max(0.65rem, env(safe-area-inset-top)) 0.7rem max(0.35rem, env(safe-area-inset-bottom));
   overscroll-behavior: contain;
-  /* block: evita que flex encoja los hubs y recorte opciones (overflow:hidden). */
-  display: block;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   touch-action: pan-y;
 }
 
 html[data-pbr-class="mobile"] .app-sidebar > * {
   flex-shrink: 0;
+}
+
+html[data-pbr-class="mobile"] .app-sidebar__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  touch-action: pan-y;
+}
+
+html[data-pbr-class="mobile"] .app-sidebar__session {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 html[data-pbr-class="mobile"] .app-sidebar__hub {

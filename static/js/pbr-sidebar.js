@@ -301,7 +301,37 @@
         sidebar.setAttribute("aria-hidden", open || !isMobileClass() ? "false" : "true");
       }
       // #region agent log
-      fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"f90248"},body:JSON.stringify({sessionId:"f90248",runId:"mobile-menu-pre-fix",hypothesisId:"H4",location:"pbr-sidebar.js:setOpen",message:"drawer state applied",data:{requestedOpen:open,isMobile:isMobileClass(),htmlOpen:document.documentElement.classList.contains("app-nav-open"),bodyOpen:document.body.classList.contains("app-nav-open"),sidebarTransform:getComputedStyle(sidebar).transform,sidebarVisibility:getComputedStyle(sidebar).visibility,backdropHidden:backdrop.hidden},timestamp:Date.now()})}).catch(function(){});
+      (function () {
+        var scroll = document.getElementById("pbr-sidebar-modules");
+        var ss = sidebar && getComputedStyle(sidebar);
+        var scs = scroll && getComputedStyle(scroll);
+        var hubs = scroll ? scroll.querySelectorAll(".app-sidebar__hub").length : 0;
+        fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
+          body: JSON.stringify({
+            sessionId: "f90248",
+            runId: open ? "mobile-menu-post-fix-v110" : "mobile-menu-pre-fix",
+            hypothesisId: "H1-H2-H5",
+            location: "pbr-sidebar.js:setOpen",
+            message: "drawer state + scroll metrics",
+            data: {
+              requestedOpen: open,
+              isMobile: isMobileClass(),
+              navidad: document.body.classList.contains("pbr-navidad-on"),
+              marca: sidebar && sidebar.getAttribute("data-pbr-marca"),
+              hubCount: hubs,
+              sidebarOverflowY: ss && ss.overflowY,
+              scrollOverflowY: scs && scs.overflowY,
+              scrollClientH: scroll && scroll.clientHeight,
+              scrollScrollH: scroll && scroll.scrollHeight,
+              sidebarClientH: sidebar && sidebar.clientHeight,
+              sidebarScrollH: sidebar && sidebar.scrollHeight,
+            },
+            timestamp: Date.now(),
+          }),
+        }).catch(function () {});
+      })();
       // #endregion
     }
 

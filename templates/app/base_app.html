@@ -20,7 +20,10 @@
   <div class="app-content">
     {% block app_content %}{% endblock %}
   </div>
-  <aside class="app-sidebar app-sidebar--v4" id="pbr-app-sidebar" aria-label="Módulos">
+  <aside class="app-sidebar app-sidebar--v4" id="pbr-app-sidebar" aria-label="Módulos"
+    data-pbr-marca="{{ marca_portal.slug|default:'' }}"
+    data-pbr-sistema-br="{% if es_sistema_bienes_raices %}1{% else %}0{% endif %}"
+    data-pbr-sistema-des="{% if es_sistema_desarrollos %}1{% else %}0{% endif %}">
     {% if pbr_navidad.activo %}
     <div class="pbr-navidad-sidebar-badge" aria-label="Feliz Año Nuevo {{ pbr_navidad.anio_nuevo }}">
       <span class="pbr-navidad-sidebar-badge__dot" aria-hidden="true"></span>

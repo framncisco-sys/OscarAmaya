@@ -976,9 +976,27 @@ body.pbr-navidad-on.app-body--login .login-panel {
   }
 }
 
-/* Drawer móvil: mantiene nieve visible */
+/* Drawer móvil: scroll en #pbr-sidebar-modules (anula overflow:hidden del menú navideño) */
 html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar {
   position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar .app-sidebar__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
 }
 
 /* ——— DEFINITIVO v101: menú natural oscuro (anula --sb-surface blanco) ——— */
