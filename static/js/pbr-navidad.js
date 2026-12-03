@@ -262,50 +262,39 @@
         headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
         body: JSON.stringify({
           sessionId: "f90248",
-          runId: "force-v100",
-          hypothesisId: "WHITE-CARDS",
+          runId: "force-v101",
+          hypothesisId: "ACCORD-WHITE",
           location: "pbr-navidad.js:init",
-          message: "dark glass menu probe v100",
+          message: "natural dark options + backup modal probe v101",
           data: {
-            cacheHint: "100",
+            cacheHint: "101",
             metaCache: (document.querySelector('meta[name="pbr-cache-v"]') || {}).content || null,
             bodyOn: document.body.classList.contains("pbr-navidad-on"),
-            dualSearchGone: !document.getElementById("pbr-sidebar-search-toggle"),
-            searchBars: document.querySelectorAll(".app-sidebar__search-panel, .app-sidebar__search-toggle").length,
             hubs: document.querySelectorAll(".app-sidebar__hub").length,
-            hubBg: (function () {
-              var h = document.querySelector(".app-sidebar__hub");
-              if (!h) return null;
-              var s = window.getComputedStyle(h);
-              return (s.backgroundColor || s.backgroundImage || "").slice(0, 120);
+            accords: document.querySelectorAll(".app-sidebar__accord").length,
+            accordBg: (function () {
+              var a = document.querySelector(".app-sidebar__accord");
+              if (!a) return null;
+              return (window.getComputedStyle(a).backgroundColor || "").slice(0, 80);
             })(),
-            brandBg: (function () {
-              var h = document.querySelector(".app-sidebar__brand-chip");
-              if (!h) return null;
-              return (window.getComputedStyle(h).backgroundColor || "").slice(0, 80);
+            sbSurface: (function () {
+              var s = document.querySelector(".app-sidebar--v4");
+              if (!s) return null;
+              return window.getComputedStyle(s).getPropertyValue("--sb-surface").trim();
             })(),
-            sessionBg: (function () {
-              var h = document.querySelector(".app-sidebar__session-card");
-              if (!h) return null;
-              return (window.getComputedStyle(h).backgroundColor || "").slice(0, 80);
-            })(),
-            whiteGone: (function () {
-              function notWhite(el) {
-                if (!el) return true;
-                var c = window.getComputedStyle(el).backgroundColor || "";
-                return c.indexOf("255, 255, 255") === -1 && c.indexOf("255,255,255") === -1;
+            whiteAccordsGone: (function () {
+              var list = document.querySelectorAll(".app-sidebar__accord");
+              for (var i = 0; i < list.length; i++) {
+                var c = window.getComputedStyle(list[i]).backgroundColor || "";
+                if (c.indexOf("255, 255, 255") !== -1 || c.indexOf("255,255,255") !== -1) return false;
+                if (c.indexOf("245, 240, 232") !== -1) return false;
               }
-              return (
-                notWhite(document.querySelector(".app-sidebar__hub")) &&
-                notWhite(document.querySelector(".app-sidebar__brand-chip")) &&
-                notWhite(document.querySelector(".app-sidebar__session-card")) &&
-                notWhite(document.querySelector(".app-sidebar__search-panel"))
-              );
+              return true;
             })(),
+            backupModal: !!document.getElementById("pbr-backup-modal"),
             badgeText: badge ? (badge.textContent || "").replace(/\s+/g, " ").trim() : null,
             snow: !!document.getElementById("pbr-navidad-menu-snow"),
             isMobile: document.documentElement.getAttribute("data-pbr-class") === "mobile",
-            sidebarBg: cs ? (cs.backgroundImage || cs.backgroundColor || "").slice(0, 100) : null,
           },
           timestamp: Date.now(),
         }),

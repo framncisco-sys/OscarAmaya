@@ -24,11 +24,12 @@
       </svg>
     </div>
 
-    <p class="pbr-backup-modal__badge">Respaldo mensual recomendado</p>
-    <h2 id="pbr-backup-modal-title" class="pbr-backup-modal__title">Proteja la información del sistema</h2>
+    <p class="pbr-backup-modal__badge">Recordatorio mensual · {{ pbr_backup_reminder.mes_clave }}</p>
+    <h2 id="pbr-backup-modal-title" class="pbr-backup-modal__title">Hora de crear una copia de seguridad</h2>
     <p class="pbr-backup-modal__text">
+      Cada mes recomendamos respaldar el sistema.
       {% if pbr_backup_reminder.dias_desde is None %}
-      Aún no hay una copia de seguridad reciente en el servidor.
+      Aún no hay una copia registrada en el servidor.
       {% else %}
       Han pasado <strong>{{ pbr_backup_reminder.dias_desde }} día(s)</strong> desde el último respaldo.
       {% endif %}

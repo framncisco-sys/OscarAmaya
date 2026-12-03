@@ -909,7 +909,6 @@ body.pbr-navidad-on.app-body--login .login-panel {
   html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar__hub {
     border-radius: 14px;
   }
-}
 
   .pbr-navidad-banner {
     padding: 0.85rem 0.9rem;
@@ -938,9 +937,194 @@ body.pbr-navidad-on.app-body--login .login-panel {
   }
 }
 
-/* Drawer móvil: mantiene marfil/champagne y nieve visible */
+/* Drawer móvil: mantiene nieve visible */
 html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar {
   position: fixed;
+}
+
+/* ——— DEFINITIVO v101: menú natural oscuro (anula --sb-surface blanco) ——— */
+body.pbr-navidad-on .app-sidebar.app-sidebar--v4,
+body.pbr-navidad-on .app-sidebar--v4 {
+  --sb-text: #f3e7c2;
+  --sb-text-strong: #f6e29c;
+  --sb-muted: rgba(212, 175, 55, 0.72);
+  --sb-surface: rgba(10, 26, 48, 0.72);
+  --sb-surface-raised: rgba(12, 30, 56, 0.88);
+  --sb-surface-muted: rgba(8, 20, 40, 0.55);
+  --sb-surface-hover: rgba(212, 175, 55, 0.14);
+  --sb-surface-active: rgba(212, 175, 55, 0.2);
+  --sb-border: rgba(212, 175, 55, 0.28);
+  --sb-border-gold: rgba(212, 175, 55, 0.45);
+  --sb-gold: #d4af37;
+  --sb-gold-bright: #f6e29c;
+  --sb-gold-soft: rgba(212, 175, 55, 0.18);
+  color: #f3e7c2 !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.16), transparent 42%),
+    radial-gradient(ellipse at 80% 100%, rgba(15, 81, 50, 0.2), transparent 45%),
+    linear-gradient(175deg, #071525 0%, #0c2748 46%, #081a30 100%) !important;
+}
+
+/* Opciones naturales: acordeones como filas, no tarjetas blancas */
+body.pbr-navidad-on .app-sidebar .app-sidebar__accord,
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord,
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord[open],
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord--clientes[open],
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord--inmuebles[open],
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord--alquiler[open],
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord--vendedores[open],
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord--comision[open],
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord--gestion[open],
+body.pbr-navidad-on .app-sidebar .app-sidebar__accord--comision[open] {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord-summary,
+body.pbr-navidad-on .app-sidebar .app-sidebar__accord-summary {
+  background: transparent !important;
+  border-radius: 10px !important;
+  padding: 0.55rem 0.45rem !important;
+  color: #f3e7c2 !important;
+}
+
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord-summary:hover,
+body.pbr-navidad-on .app-sidebar .app-sidebar__accord-summary:hover {
+  background: rgba(212, 175, 55, 0.12) !important;
+}
+
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord-label,
+body.pbr-navidad-on .app-sidebar .app-sidebar__accord-label {
+  color: #f6e29c !important;
+  font-weight: 700;
+}
+
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord-sub,
+body.pbr-navidad-on .app-sidebar .app-sidebar__accord-sub {
+  color: rgba(230, 214, 170, 0.7) !important;
+}
+
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__accord-panel,
+body.pbr-navidad-on .app-sidebar .app-sidebar__accord-panel,
+body.pbr-navidad-on .app-sidebar .app-sidebar__accord-panel--nav {
+  background: rgba(4, 14, 28, 0.45) !important;
+  border: 1px solid rgba(212, 175, 55, 0.2) !important;
+  border-radius: 12px !important;
+  margin: 0.2rem 0 0.55rem !important;
+  padding: 0.35rem !important;
+  box-shadow: inset 0 1px 0 rgba(246, 226, 156, 0.08);
+}
+
+body.pbr-navidad-on .app-sidebar .app-sidebar__nav-item,
+body.pbr-navidad-on .app-sidebar .app-sidebar__sub-link,
+body.pbr-navidad-on .app-sidebar .app-sidebar__quick {
+  background: transparent !important;
+  border: 0 !important;
+  color: #e8d9a8 !important;
+  box-shadow: none !important;
+}
+
+body.pbr-navidad-on .app-sidebar .app-sidebar__nav-item:hover,
+body.pbr-navidad-on .app-sidebar .app-sidebar__sub-link:hover,
+body.pbr-navidad-on .app-sidebar .app-sidebar__quick:hover {
+  background: rgba(212, 175, 55, 0.14) !important;
+  color: #fff4c8 !important;
+}
+
+body.pbr-navidad-on .app-sidebar .app-sidebar__stat {
+  background: rgba(212, 175, 55, 0.18) !important;
+  color: #f6e29c !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+}
+
+/* Hubs contenedores: sin “tarjeta blanca”, solo bloque suave */
+body.pbr-navidad-on .app-sidebar .app-sidebar__hub,
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__hub,
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__hub--minimal,
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__hub--gestion,
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__hub--vendedores,
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__hub--clientes,
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__hub--inmuebles,
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__hub--contable,
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__hub--asesores-alquiler {
+  background: rgba(8, 22, 42, 0.35) !important;
+  border: 1px solid rgba(212, 175, 55, 0.28) !important;
+  box-shadow: none !important;
+  border-radius: 14px !important;
+}
+
+body.pbr-navidad-on .app-sidebar--v4 .app-sidebar__hub--minimal {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 0.15rem !important;
+}
+
+/* Ventana flotante mensual de respaldo — animada */
+body.pbr-navidad-on .pbr-backup-modal__card,
+.pbr-backup-modal__card {
+  background: linear-gradient(165deg, #0b1f38 0%, #071525 55%, #0c2748 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.55) !important;
+  color: #f3e7c2 !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 40px rgba(212, 175, 55, 0.18) !important;
+  animation: pbrBackupFloatIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pbrBackupFloatIn {
+  0% { opacity: 0; transform: translateY(28px) scale(0.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pbrBackupPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35); }
+  50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+}
+
+.pbr-backup-modal__glow {
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.28), transparent 70%) !important;
+  animation: pbrBadgePulse 2.8s ease-out infinite;
+}
+
+.pbr-backup-modal__badge {
+  background: rgba(212, 175, 55, 0.16) !important;
+  color: #f6e29c !important;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.pbr-backup-modal__title { color: #f6e29c !important; }
+.pbr-backup-modal__text { color: rgba(243, 231, 194, 0.88) !important; }
+
+.pbr-backup-modal__icon {
+  animation: pbrBackupPulse 2.2s ease-out infinite;
+  border-radius: 50%;
+  display: inline-flex;
+}
+
+.pbr-backup-modal__icon svg circle,
+.pbr-backup-modal__icon svg path {
+  stroke: #d4af37 !important;
+}
+
+.pbr-backup-modal__btn--primary {
+  background: linear-gradient(135deg, #0f5132, #d4af37) !important;
+  color: #061018 !important;
+  box-shadow: 0 10px 24px rgba(212, 175, 55, 0.35) !important;
+}
+
+.pbr-backup-modal__btn--ghost {
+  background: transparent !important;
+  border-color: rgba(212, 175, 55, 0.4) !important;
+  color: #f3e7c2 !important;
+}
+
+.pbr-backup-modal__close {
+  background: rgba(8, 22, 42, 0.85) !important;
+  border-color: rgba(212, 175, 55, 0.35) !important;
+  color: #f6e29c !important;
 }
 
 /* Respeto por preferencia de movimiento reducido */
@@ -953,7 +1137,14 @@ html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar {
   .pbr-star,
   .pbr-bethlehem-star,
   .pbr-tree-spark,
-  .pbr-navidad-modal__sparkles span {
+  .pbr-navidad-modal__sparkles span,
+  .pbr-backup-modal__glow,
+  .pbr-backup-modal__icon {
     animation: none !important;
+  }
+
+  .pbr-backup-modal__card {
+    animation: none !important;
+    transition: none !important;
   }
 }

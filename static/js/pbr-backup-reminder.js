@@ -7,7 +7,7 @@
     if (!modal) return;
 
     var mesClave = modal.getAttribute("data-mes-clave") || "";
-    var storageKey = "pbr_backup_reminder_snooze_" + mesClave;
+    var storageKey = "pbr_backup_reminder_snooze_v2_" + mesClave;
 
     try {
       if (localStorage.getItem(storageKey) === "1") return;
@@ -51,6 +51,23 @@
       }
     });
 
+    // #region agent log
+    try {
+      fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
+        body: JSON.stringify({
+          sessionId: "f90248",
+          runId: "force-v101",
+          hypothesisId: "BACKUP-MONTHLY",
+          location: "pbr-backup-reminder.js:init",
+          message: "monthly backup modal will open",
+          data: { mesClave: mesClave, dias: modal.getAttribute("data-dias") },
+          timestamp: Date.now(),
+        }),
+      }).catch(function () {});
+    } catch (e) {}
+    // #endregion
     window.setTimeout(openModal, 900);
   }
 

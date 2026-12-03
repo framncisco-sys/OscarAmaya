@@ -37,11 +37,10 @@ def _backup_reminder_context(request) -> dict:
     if match and (match.url_name or "") in {"login", "backup_hub"}:
         return {"mostrar": False}
     dias = days_since_latest_backup()
-    # Mostrar si nunca hubo respaldo o pasaron 30+ días
-    mostrar = dias is None or dias >= 30
     hoy = timezone.localdate()
+    # Recordatorio mensual: el admin lo ve cada mes (el JS controla snooze por mes_clave).
     return {
-        "mostrar": mostrar,
+        "mostrar": True,
         "dias_desde": dias,
         "mes_clave": f"{hoy.year}-{hoy.month:02d}",
     }
