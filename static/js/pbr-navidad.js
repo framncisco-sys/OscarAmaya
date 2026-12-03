@@ -362,20 +362,32 @@
         headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
         body: JSON.stringify({
           sessionId: "f90248",
-          runId: "force-v102",
-          hypothesisId: "DASH-LUX",
+          runId: "force-v103",
+          hypothesisId: "BANNER-LAYOUT",
           location: "pbr-navidad.js:init",
-          message: "badge clean + banner snow + dash lux probe",
+          message: "banner size/layout probe v103",
           data: {
-            cacheHint: "102",
+            cacheHint: "103",
             metaCache: (document.querySelector('meta[name="pbr-cache-v"]') || {}).content || null,
-            badgeText: badge ? (badge.textContent || "").replace(/\s+/g, " ").trim() : null,
-            badgeHasVersion: badge ? /men[uú]\s*v\d+/i.test(badge.textContent || "") : null,
             bannerSnow: !!document.getElementById("pbr-navidad-banner-snow"),
+            bannerBox: (function () {
+              var b = document.getElementById("pbr-navidad-banner");
+              if (!b) return null;
+              var r = b.getBoundingClientRect();
+              var cs = window.getComputedStyle(b);
+              var close = document.getElementById("pbr-navidad-banner-close");
+              var ccs = close ? window.getComputedStyle(close) : null;
+              var stars = b.querySelector(".pbr-navidad-banner__stars");
+              var scs = stars ? window.getComputedStyle(stars) : null;
+              return {
+                w: Math.round(r.width),
+                h: Math.round(r.height),
+                cols: cs.gridTemplateColumns,
+                closePos: ccs ? ccs.position : null,
+                starsPos: scs ? scs.position : null,
+              };
+            })(),
             dashLux: !!document.querySelector(".dash--lux"),
-            heroRings: document.querySelectorAll(".dash-stat__ring").length,
-            bodyOn: document.body.classList.contains("pbr-navidad-on"),
-            snow: !!document.getElementById("pbr-navidad-menu-snow"),
             isMobile: document.documentElement.getAttribute("data-pbr-class") === "mobile",
           },
           timestamp: Date.now(),

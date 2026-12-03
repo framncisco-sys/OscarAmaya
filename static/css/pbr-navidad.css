@@ -531,11 +531,6 @@ html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar {
   z-index: 1;
 }
 
-.pbr-navidad-banner > *:not(.pbr-navidad-banner__snow) {
-  position: relative;
-  z-index: 2;
-}
-
 .pbr-navidad-banner--login {
   margin: 0 auto 1.25rem;
   max-width: 1160px;
@@ -546,6 +541,7 @@ html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 1;
 }
 
 .pbr-star {
@@ -633,10 +629,10 @@ html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar {
 }
 
 .pbr-navidad-banner__close {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.6rem;
-  z-index: 3;
+  position: absolute !important;
+  top: 0.45rem;
+  right: 0.5rem;
+  z-index: 5;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -874,24 +870,22 @@ body.pbr-navidad-on.app-body--login .login-panel {
   .pbr-xmas-wreath__caption { font-size: 0.54rem; }
 
   .pbr-navidad-banner {
-    grid-template-columns: 1fr;
-    gap: 0.65rem;
-    padding: 0.95rem 1rem;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "body body"
+      "nat trees";
+    gap: 0.55rem 0.75rem;
+    padding: 0.85rem 1rem 0.9rem;
     text-align: center;
   }
 
-  .pbr-navidad-banner__art--nativity svg {
-    max-width: 175px;
-    margin: 0 auto;
-  }
+  .pbr-navidad-banner__body { grid-area: body; padding: 0 1.4rem 0 0.25rem; }
+  .pbr-navidad-banner__art--nativity { grid-area: nat; }
+  .pbr-navidad-banner__art--trees { grid-area: trees; display: flex; justify-content: center; }
 
-  .pbr-navidad-banner__art--trees {
-    display: flex;
-    justify-content: center;
-  }
-
-  .pbr-navidad-banner__art--trees svg {
-    max-width: 160px;
+  .pbr-navidad-banner__art svg {
+    max-height: 78px;
+    max-width: 150px;
     margin: 0 auto;
   }
 }
@@ -925,16 +919,47 @@ body.pbr-navidad-on.app-body--login .login-panel {
   }
 
   .pbr-navidad-banner {
-    padding: 0.85rem 0.9rem;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "body"
+      "nat";
+    gap: 0.45rem;
+    padding: 0.75rem 0.85rem 0.8rem;
     border-radius: 12px;
   }
 
+  .pbr-navidad-banner__art--trees {
+    display: none;
+  }
+
+  .pbr-navidad-banner__art--nativity svg {
+    max-height: 64px;
+    max-width: 140px;
+  }
+
+  .pbr-navidad-banner__body {
+    padding: 0 1.5rem 0 0.15rem;
+  }
+
+  .pbr-navidad-banner__kicker {
+    font-size: 0.64rem;
+  }
+
   .pbr-navidad-banner__title {
-    font-size: 1.12rem;
+    font-size: 1.05rem;
+    line-height: 1.25;
   }
 
   .pbr-navidad-banner__lead {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .pbr-navidad-banner__close {
+    top: 0.35rem;
+    right: 0.35rem;
+    width: 26px;
+    height: 26px;
   }
 
   .pbr-navidad-modal__card {
