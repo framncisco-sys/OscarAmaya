@@ -262,27 +262,48 @@
         headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
         body: JSON.stringify({
           sessionId: "f90248",
-          runId: "force-v99",
-          hypothesisId: "PWA-STALE",
+          runId: "force-v100",
+          hypothesisId: "WHITE-CARDS",
           location: "pbr-navidad.js:init",
-          message: "force update probe v99 crystals + single search",
+          message: "dark glass menu probe v100",
           data: {
-            cacheHint: "99",
+            cacheHint: "100",
             metaCache: (document.querySelector('meta[name="pbr-cache-v"]') || {}).content || null,
             bodyOn: document.body.classList.contains("pbr-navidad-on"),
             dualSearchGone: !document.getElementById("pbr-sidebar-search-toggle"),
             searchBars: document.querySelectorAll(".app-sidebar__search-panel, .app-sidebar__search-toggle").length,
             hubs: document.querySelectorAll(".app-sidebar__hub").length,
-            backupCrear: !!document.querySelector('a[href*="crear-copia"]'),
-            backupRest: !!document.querySelector('a[href*="restaurar-copia"]'),
-            badgeText: badge ? (badge.textContent || "").replace(/\s+/g, " ").trim() : null,
-            lights: document.querySelectorAll(".pbr-xmas-light").length,
-            snow: !!document.getElementById("pbr-navidad-menu-snow"),
-            snowSize: (function () {
-              var c = document.getElementById("pbr-navidad-menu-snow");
-              return c ? { w: c.width, h: c.height } : null;
+            hubBg: (function () {
+              var h = document.querySelector(".app-sidebar__hub");
+              if (!h) return null;
+              var s = window.getComputedStyle(h);
+              return (s.backgroundColor || s.backgroundImage || "").slice(0, 120);
             })(),
-            crystals: true,
+            brandBg: (function () {
+              var h = document.querySelector(".app-sidebar__brand-chip");
+              if (!h) return null;
+              return (window.getComputedStyle(h).backgroundColor || "").slice(0, 80);
+            })(),
+            sessionBg: (function () {
+              var h = document.querySelector(".app-sidebar__session-card");
+              if (!h) return null;
+              return (window.getComputedStyle(h).backgroundColor || "").slice(0, 80);
+            })(),
+            whiteGone: (function () {
+              function notWhite(el) {
+                if (!el) return true;
+                var c = window.getComputedStyle(el).backgroundColor || "";
+                return c.indexOf("255, 255, 255") === -1 && c.indexOf("255,255,255") === -1;
+              }
+              return (
+                notWhite(document.querySelector(".app-sidebar__hub")) &&
+                notWhite(document.querySelector(".app-sidebar__brand-chip")) &&
+                notWhite(document.querySelector(".app-sidebar__session-card")) &&
+                notWhite(document.querySelector(".app-sidebar__search-panel"))
+              );
+            })(),
+            badgeText: badge ? (badge.textContent || "").replace(/\s+/g, " ").trim() : null,
+            snow: !!document.getElementById("pbr-navidad-menu-snow"),
             isMobile: document.documentElement.getAttribute("data-pbr-class") === "mobile",
             sidebarBg: cs ? (cs.backgroundImage || cs.backgroundColor || "").slice(0, 100) : null,
           },
