@@ -293,8 +293,8 @@
         toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
         var icOpen = toggle.querySelector(".app-menu-toggle__icon--open");
         var icClose = toggle.querySelector(".app-menu-toggle__icon--close");
-        if (icOpen) icOpen.hidden = open;
-        if (icClose) icClose.hidden = !open;
+        if (icOpen) icOpen.toggleAttribute("hidden", open);
+        if (icClose) icClose.toggleAttribute("hidden", !open);
       }
       if (backdrop) backdrop.hidden = !open;
       if (sidebar) {
