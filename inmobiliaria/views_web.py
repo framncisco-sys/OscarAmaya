@@ -1823,9 +1823,9 @@ class ClienteListView(AppLoginRequiredMixin, ListView):
     paginate_by = 30
 
     def get_queryset(self):
-        from django.db.models import Count
+        from django.db.models import Count, Q
 
-        return (
+        qs = (
             Cliente.objects.annotate(
                 num_contratos=Count("contratos", distinct=True),
                 num_alquileres_local=Count("alquileres_local", distinct=True),
@@ -1834,6 +1834,77 @@ class ClienteListView(AppLoginRequiredMixin, ListView):
             )
             .order_by("apellidos", "nombres")
         )
+        # Bienes Raíces no debe mostrar expedientes usados exclusivamente para
+        # lotes de Desarrollos. Conserva clientes propios (casas/locales/alquiler)
+        # y expedientes nuevos todavía sin operaciones.
+        tipos_bienes_raices = (
+            Inmueble.Tipo.CASA_NUEVA,
+            Inmueble.Tipo.CASA_SEGUNDA,
+            Inmueble.Tipo.LOCAL,
+        )
+        scoped_qs = qs.filter(
+            Q(alquileres_local__isnull=False)
+            | Q(alquileres_casa__isnull=False)
+            | Q(contratos__inmueble__tipo__in=tipos_bienes_raices)
+            | Q(inmuebles_reservados__tipo__in=tipos_bienes_raices)
+            | (
+                Q(contratos__isnull=True)
+                & Q(inmuebles_reservados__isnull=True)
+                & Q(alquileres_local__isnull=True)
+                & Q(alquileres_casa__isnull=True)
+            )
+        ).distinct()
+        # #region agent log
+        if os.environ.get("PBR_AGENT_DEBUG") == "1":
+            from core.marcas import marca_from_session
+
+            payload = {
+                "sessionId": "f90248",
+                "runId": "clientes-pre-fix",
+                "hypothesisId": "H5-H6-H7",
+                "location": "views_web.py:ClienteListView.get_queryset",
+                "message": "client scope before response",
+                "data": {
+                    "marca": (marca_from_session(self.request) or {}).get("slug"),
+                    "total": qs.count(),
+                    "lotLinked": qs.filter(
+                        contratos__inmueble__tipo=Inmueble.Tipo.LOTE
+                    ).distinct().count(),
+                },
+                "timestamp": int(time.time() * 1000),
+            }
+            try:
+                with Path(r"c:\PAREDES BIENES RAICES\.cursor\debug-f90248.log").open(
+                    "a", encoding="utf-8"
+                ) as debug_file:
+                    debug_file.write(json.dumps(payload, ensure_ascii=False) + "\n")
+            except OSError:
+                pass
+        # #endregion
+        # #region agent log
+        if os.environ.get("PBR_AGENT_DEBUG") == "1":
+            payload = {
+                "sessionId": "f90248",
+                "runId": "clientes-post-fix",
+                "hypothesisId": "H5-H6",
+                "location": "views_web.py:ClienteListView.get_queryset:scoped",
+                "message": "client scope after company filter",
+                "data": {
+                    "all": qs.count(),
+                    "visibleBienesRaices": scoped_qs.count(),
+                    "hiddenDesarrollosOnly": qs.count() - scoped_qs.count(),
+                },
+                "timestamp": int(time.time() * 1000),
+            }
+            try:
+                with Path(r"c:\PAREDES BIENES RAICES\.cursor\debug-f90248.log").open(
+                    "a", encoding="utf-8"
+                ) as debug_file:
+                    debug_file.write(json.dumps(payload, ensure_ascii=False) + "\n")
+            except OSError:
+                pass
+        # #endregion
+        return scoped_qs
 
 
 def _guardar_documentos_cliente_upload(request, cliente: Cliente) -> None:
