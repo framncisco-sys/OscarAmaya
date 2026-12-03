@@ -285,7 +285,7 @@
   }
 
   function init() {
-    if (!document.querySelector(".dash--v2")) return;
+    if (!document.querySelector(".dash--v2, .dash--lux")) return;
     setupKpiCounters();
 
     var data = readChartsData();

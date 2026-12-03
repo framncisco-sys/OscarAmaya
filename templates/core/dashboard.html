@@ -2,10 +2,13 @@
 {% load static pbr_ui money_fmt %}
 
 {% block title %}Dashboard | {{ marca_portal.nombre }}{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/pbr-dashboard-lux.css' %}?v={{ pbr_cache_v }}">
+{% endblock %}
 
 {% block app_content %}
 {% if dashboard_charts %}{{ dashboard_charts|json_script:"pbr-dash-charts" }}{% endif %}
-<div class="dash dash--v2">
+<div class="dash dash--v2 dash--lux">
   {% include "includes/pbr_navidad_banner.html" %}
   <header class="dash-header dash-header--v2">
     <div>
@@ -29,175 +32,138 @@
   {% widthratio vendidos total_inventario_venta 100 as pct_vendidos %}
   <section class="dash-stats" aria-label="Resumen de inventario">
     <a href="{% url 'app:inmueble_list' %}?estado=DISPONIBLE" class="dash-stat dash-stat--ok" title="Ver lotes disponibles">
-      <span class="dash-stat__icon" aria-hidden="true">{% pbr_icon "check" size="lg" %}</span>
       <span class="dash-stat__body">
         <strong class="dash-stat__n" data-dash-count="{{ disponibles }}">{{ disponibles }}</strong>
         <span class="dash-stat__label">Disponibles</span>
-        <span class="dash-stat__hint">Clic para ver listado</span>
+        <span class="dash-stat__hint">Inventario libre</span>
       </span>
       <span class="dash-stat__side">
-        <span class="dash-stat__pct">{{ pct_disponibles }}%</span>
-        <span class="dash-stat__arrow" aria-hidden="true">→</span>
+        <span class="dash-stat__ring" style="--p: {{ pct_disponibles }}%;"><span class="dash-stat__pct">{{ pct_disponibles }}%</span></span>
       </span>
     </a>
     <a href="{% url 'app:inmueble_list' %}?estado=RESERVADO" class="dash-stat dash-stat--warn" title="Ver lotes reservados">
-      <span class="dash-stat__icon" aria-hidden="true">{% pbr_icon "clock" size="lg" %}</span>
       <span class="dash-stat__body">
         <strong class="dash-stat__n" data-dash-count="{{ reservados }}">{{ reservados }}</strong>
         <span class="dash-stat__label">Reservados</span>
         <span class="dash-stat__hint">Apartados activos</span>
       </span>
       <span class="dash-stat__side">
-        <span class="dash-stat__pct">{{ pct_reservados }}%</span>
-        <span class="dash-stat__arrow" aria-hidden="true">→</span>
+        <span class="dash-stat__ring" style="--p: {{ pct_reservados }}%;"><span class="dash-stat__pct">{{ pct_reservados }}%</span></span>
       </span>
     </a>
     <a href="{% url 'app:inmueble_list' %}?estado=VENDIDO" class="dash-stat dash-stat--sold" title="Ver lotes pagados totalmente">
-      <span class="dash-stat__icon" aria-hidden="true">{% pbr_icon "home" size="lg" %}</span>
       <span class="dash-stat__body">
         <strong class="dash-stat__n" data-dash-count="{{ vendidos }}">{{ vendidos }}</strong>
         <span class="dash-stat__label">Pagados</span>
         <span class="dash-stat__hint">Contado o liquidados</span>
       </span>
       <span class="dash-stat__side">
-        <span class="dash-stat__pct">{{ pct_vendidos }}%</span>
-        <span class="dash-stat__arrow" aria-hidden="true">→</span>
+        <span class="dash-stat__ring" style="--p: {{ pct_vendidos }}%;"><span class="dash-stat__pct">{{ pct_vendidos }}%</span></span>
       </span>
     </a>
   </section>
   {% endif %}
 
-  <section class="grid-kpis dash-kpis dash-kpis--v2" aria-label="Indicadores">
-    <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:proyecto_list' %}">
-      <span class="dash-kpi__icon" aria-hidden="true">{% pbr_icon "building" size="lg" %}</span>
-      <h3>Proyectos activos</h3>
-      <p><span class="dash-kpi__value" data-dash-count="{{ total_proyectos }}">{{ total_proyectos }}</span></p>
-      <span class="dash-kpi__hint">Lotificaciones</span>
-    </a>
-    <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:inmueble_list' %}">
-      <span class="dash-kpi__icon" aria-hidden="true">{% pbr_icon "box" size="lg" %}</span>
-      <h3>Lotes en inventario</h3>
-      <p><span class="dash-kpi__value" data-dash-count="{{ total_inventario_venta }}">{{ total_inventario_venta }}</span></p>
-      <span class="dash-kpi__hint">Lotificación</span>
-    </a>
-    <article class="card kpi dash-kpi dash-kpi--ok">
-      <span class="dash-kpi__icon" aria-hidden="true">{% pbr_icon "check" size="lg" %}</span>
-      <h3>Disponibles</h3>
-      <p><span class="dash-kpi__value" data-dash-count="{{ disponibles }}">{{ disponibles }}</span></p>
-      <span class="dash-kpi__hint">$<span data-dash-money="{{ valor_inventario_disponible|money_us_int }}">{{ valor_inventario_disponible|money_us_int }}</span> USD en lista</span>
-    </article>
-    <article class="card kpi dash-kpi dash-kpi--warn">
-      <span class="dash-kpi__icon" aria-hidden="true">{% pbr_icon "clock" size="lg" %}</span>
-      <h3>Reservados</h3>
-      <p><span class="dash-kpi__value" data-dash-count="{{ reservados }}">{{ reservados }}</span></p>
-      <span class="dash-kpi__hint">Apartados activos</span>
-    </article>
-    <article class="card kpi dash-kpi dash-kpi--sold">
-      <span class="dash-kpi__icon" aria-hidden="true">{% pbr_icon "home" size="lg" %}</span>
-      <h3>Pagados totalmente</h3>
-      <p><span class="dash-kpi__value" data-dash-count="{{ vendidos }}">{{ vendidos }}</span></p>
-      <span class="dash-kpi__hint">Contado o cuotas liquidadas</span>
-    </article>
-    <a class="card kpi dash-kpi dash-kpi--link dash-kpi--money" href="{% url 'app:pago_list' %}">
-      <span class="dash-kpi__icon" aria-hidden="true">{% pbr_icon "payment" size="lg" %}</span>
-      <h3>Total recaudado</h3>
-      <p><span class="dash-kpi__value dash-kpi__value--money">${{ total_recaudado|money_us }}</span></p>
-      <span class="dash-kpi__hint">
-        {% if total_recaudado %}
-        ${{ recaudado_mes|money_us }} USD este mes
-        {% if recaudo_pendiente_validacion %} · ${{ recaudo_pendiente_validacion|money_us }} por validar{% endif %}
-        {% else %}
-        Abonos confirmados en cuenta · registre pagos en Gestión
-        {% if reservas_en_formatos %} · ${{ reservas_en_formatos|money_us }} reservas en formatos{% endif %}
-        {% endif %}
-      </span>
-    </a>
-    <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:formato_aceptacion_list' %}">
-      <span class="dash-kpi__icon" aria-hidden="true">{% pbr_icon "file" size="lg" %}</span>
-      <h3>Formatos activos</h3>
-      <p><span class="dash-kpi__value" data-dash-count="{{ total_formatos_activos }}">{{ total_formatos_activos }}</span></p>
-      <span class="dash-kpi__hint">En cartera</span>
-    </a>
-    {% if total_vendedores is not None %}
-    <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:vendedor_list' %}">
-      <span class="dash-kpi__icon" aria-hidden="true">{% pbr_icon "user" size="lg" %}</span>
-      <h3>Asesores activos</h3>
-      <p><span class="dash-kpi__value" data-dash-count="{{ total_vendedores }}">{{ total_vendedores }}</span></p>
-      <span class="dash-kpi__hint">Catálogo de ventas</span>
-    </a>
-    {% endif %}
-    {% if total_usuarios_activos is not None %}
-    <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:usuario_list' %}">
-      <span class="dash-kpi__icon" aria-hidden="true">{% pbr_icon "lock" size="lg" %}</span>
-      <h3>Usuarios activos</h3>
-      <p><span class="dash-kpi__value" data-dash-count="{{ total_usuarios_activos }}">{{ total_usuarios_activos }}</span></p>
-      <span class="dash-kpi__hint">Cuentas con acceso</span>
-    </a>
-    {% endif %}
-    {% if dashboard_mis_contratos %}
-    <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:formato_aceptacion_list' %}">
-      <span class="dash-kpi__icon" aria-hidden="true">{% pbr_icon "file" size="lg" %}</span>
-      <h3>Mis formatos</h3>
-      <p><span class="dash-kpi__value" data-dash-count="{{ dashboard_mis_contratos.count }}">{{ dashboard_mis_contratos.count }}</span></p>
-      <span class="dash-kpi__hint">Formatos de aceptación en su cartera</span>
-    </a>
-    {% endif %}
-  </section>
+  <section class="dash-mid" aria-label="Indicadores y gráficas">
+    <section class="grid-kpis dash-kpis dash-kpis--lux" aria-label="Indicadores">
+      <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:proyecto_list' %}">
+        <h3>Proyectos activos</h3>
+        <p><span class="dash-kpi__value" data-dash-count="{{ total_proyectos }}">{{ total_proyectos }}</span></p>
+      </a>
+      <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:inmueble_list' %}">
+        <h3>Lotes</h3>
+        <p><span class="dash-kpi__value" data-dash-count="{{ total_inventario_venta }}">{{ total_inventario_venta }}</span></p>
+      </a>
+      <article class="card kpi dash-kpi dash-kpi--ok">
+        <h3>Valor lista</h3>
+        <p><span class="dash-kpi__value">${{ valor_inventario_disponible|money_us_int }}</span></p>
+      </article>
+      <a class="card kpi dash-kpi dash-kpi--link dash-kpi--money" href="{% url 'app:pago_list' %}">
+        <h3>Total recaudado</h3>
+        <p><span class="dash-kpi__value dash-kpi__value--money">${{ total_recaudado|money_us }}</span></p>
+      </a>
+      <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:formato_aceptacion_list' %}">
+        <h3>Formatos</h3>
+        <p><span class="dash-kpi__value" data-dash-count="{{ total_formatos_activos }}">{{ total_formatos_activos }}</span></p>
+      </a>
+      {% if total_vendedores is not None %}
+      <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:vendedor_list' %}">
+        <h3>Asesores</h3>
+        <p><span class="dash-kpi__value" data-dash-count="{{ total_vendedores }}">{{ total_vendedores }}</span></p>
+      </a>
+      {% elif total_usuarios_activos is not None %}
+      <a class="card kpi dash-kpi dash-kpi--link" href="{% url 'app:usuario_list' %}">
+        <h3>Usuarios</h3>
+        <p><span class="dash-kpi__value" data-dash-count="{{ total_usuarios_activos }}">{{ total_usuarios_activos }}</span></p>
+      </a>
+      {% else %}
+      <article class="card kpi dash-kpi">
+        <h3>Disponibles</h3>
+        <p><span class="dash-kpi__value" data-dash-count="{{ disponibles }}">{{ disponibles }}</span></p>
+      </article>
+      {% endif %}
+    </section>
 
-  {% if dashboard_charts.estado or dashboard_charts.poligonos %}
-  <section class="dash-charts" aria-label="Gráficas del inventario">
-    <article class="card dash-chart-card">
-      <div class="dash-chart-card__head">
-        <div>
-          <h2>Estado del inventario</h2>
-          <p class="muted dash-panel__sub">Distribución de lotes por estado</p>
-        </div>
-      </div>
-      <div class="dash-chart-card__body dash-chart-card__body--donut">
-        {% if dashboard_charts.estado %}
-        <div class="dash-chart-wrap">
-          <canvas id="pbr-dash-chart-estado" aria-label="Gráfica de dona del inventario"></canvas>
-          <div class="dash-chart-center" aria-hidden="true">
-            <span class="dash-chart-center__n" id="pbr-dash-chart-center">{{ total_inventario_venta }}</span>
-            <span class="dash-chart-center__l">lotes</span>
-            <span class="dash-chart-center__v" id="pbr-dash-chart-valor">${{ valor_inventario_disponible|money_us_int }}</span>
-            <span class="dash-chart-center__s">USD disponibles</span>
+    {% if dashboard_charts.estado or dashboard_charts.poligonos %}
+    <section class="dash-charts" aria-label="Gráficas del inventario">
+      <article class="card dash-chart-card">
+        <div class="dash-chart-card__head">
+          <div>
+            <h2>Estado del inventario</h2>
+            <p class="muted dash-panel__sub">Distribución de lotes</p>
           </div>
         </div>
-        <ul class="dash-chart-legend">
-          {% for e in estado_breakdown %}
-          <li class="dash-chart-legend__item dash-chart-legend__item--{{ e.key|lower }}">
-            <span class="dash-chart-legend__dot"></span>
-            <span class="dash-chart-legend__label">{{ e.label }}</span>
-            <strong>{{ e.count }}</strong>
-            <span class="muted">({{ e.pct }}%)</span>
-          </li>
-          {% endfor %}
-        </ul>
-        {% else %}
-        <p class="muted">Sin lotes en inventario.</p>
-        {% endif %}
-      </div>
-    </article>
+        <div class="dash-chart-card__body dash-chart-card__body--donut">
+          {% if dashboard_charts.estado %}
+          <div class="dash-chart-wrap">
+            <canvas id="pbr-dash-chart-estado" aria-label="Gráfica de dona del inventario"></canvas>
+            <div class="dash-chart-center" aria-hidden="true">
+              <span class="dash-chart-center__n" id="pbr-dash-chart-center">{{ total_inventario_venta }}</span>
+              <span class="dash-chart-center__l">lotes</span>
+              <span class="dash-chart-center__v" id="pbr-dash-chart-valor">${{ valor_inventario_disponible|money_us_int }}</span>
+              <span class="dash-chart-center__s">USD disponibles</span>
+            </div>
+          </div>
+          {% else %}
+          <p class="muted">Sin lotes en inventario.</p>
+          {% endif %}
+        </div>
+      </article>
 
-    <article class="card dash-chart-card">
-      <div class="dash-chart-card__head">
-        <div>
-          <h2>Ocupación por polígono</h2>
-          <p class="muted dash-panel__sub">Apilado: pagado · reservado · disponible</p>
+      <article class="card dash-chart-card">
+        <div class="dash-chart-card__head">
+          <div>
+            <h2>Ocupación por polígono</h2>
+            <p class="muted dash-panel__sub">Pagado · reservado · disponible</p>
+          </div>
         </div>
-      </div>
-      <div class="dash-chart-card__body">
-        {% if dashboard_charts.poligonos %}
-        <div class="dash-chart-wrap dash-chart-wrap--bar">
-          <canvas id="pbr-dash-chart-poligono" aria-label="Gráfica de barras por polígono"></canvas>
+        <div class="dash-chart-card__body">
+          {% if dashboard_charts.poligonos %}
+          <div class="dash-chart-wrap dash-chart-wrap--bar">
+            <canvas id="pbr-dash-chart-poligono" aria-label="Gráfica de barras por polígono"></canvas>
+          </div>
+          {% else %}
+          <p class="muted">No hay polígonos con lotes registrados.</p>
+          {% endif %}
         </div>
-        {% else %}
-        <p class="muted">No hay polígonos con lotes registrados.</p>
-        {% endif %}
-      </div>
-    </article>
+      </article>
+    </section>
+    {% endif %}
   </section>
+
+  {% if proyecto_rows %}
+  {% for row in proyecto_rows %}
+  {% if forloop.first and row.total %}
+  <a class="dash-proy-strip" href="{% url 'app:inmueble_list' %}?proyecto={{ row.obj.pk }}" title="Ver lotes del proyecto">
+    <span class="dash-proy-strip__logo" aria-hidden="true">{{ row.obj.nombre|slice:":1"|upper }}</span>
+    <span>
+      <span class="dash-proy-strip__name">{{ row.obj.nombre }}</span>
+      {% if row.obj.municipio %}<span class="dash-proy-strip__loc">{{ row.obj.municipio }}{% if row.obj.departamento %}, {{ row.obj.departamento }}{% endif %}</span>{% endif %}
+    </span>
+    <span class="dash-proy-strip__ratio">{{ row.disponibles }} / <b>{{ row.reservados }}</b> / <i>{{ row.pagados_totales }}</i></span>
+  </a>
+  {% endif %}
+  {% endfor %}
   {% endif %}
 
   {% if reservas_vencidas_ct or reservas_por_vencer %}

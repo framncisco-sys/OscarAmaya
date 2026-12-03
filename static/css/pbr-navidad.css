@@ -522,6 +522,20 @@ html[data-pbr-class="mobile"] body.pbr-navidad-on .app-sidebar {
   overflow: hidden;
 }
 
+.pbr-navidad-banner__snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pbr-navidad-banner > *:not(.pbr-navidad-banner__snow) {
+  position: relative;
+  z-index: 2;
+}
+
 .pbr-navidad-banner--login {
   margin: 0 auto 1.25rem;
   max-width: 1160px;

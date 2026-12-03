@@ -81,6 +81,7 @@
   <title>{% block title %}Paredes Bienes Raíces{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'theme.css' %}?v={{ pbr_cache_v }}">
   {% if pbr_navidad.activo %}<link rel="stylesheet" href="{% static 'css/pbr-navidad.css' %}?v={{ pbr_cache_v }}">{% endif %}
+  {% block extra_head %}{% endblock %}
   <script src="{% static 'js/pbr-viewport.js' %}?v={{ pbr_cache_v }}"></script>
   <script src="{% static 'js/pbr-progress.js' %}?v={{ pbr_cache_v }}" defer></script>
   <script src="{% static 'js/pbr-offline.js' %}?v={{ pbr_cache_v }}" defer></script>
@@ -234,8 +235,8 @@
           headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
           body: JSON.stringify({
             sessionId: "f90248",
-            runId: "force-v101",
-            hypothesisId: "ACCORD-WHITE",
+            runId: "force-v102",
+            hypothesisId: "DASH-LUX",
             location: "base.html:sw-boot",
             message: "cache boot",
             data: {

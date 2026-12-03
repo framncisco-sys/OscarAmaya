@@ -222,7 +222,106 @@
     window.setTimeout(openModal, 420);
   }
 
-  /* ——— 3. Ocultar temporalmente banner del dashboard ——— */
+  /* ——— 3. Nieve en el mensaje estático Feliz Navidad ——— */
+  function initBannerSnow() {
+    var banner = document.getElementById("pbr-navidad-banner");
+    var canvas = document.getElementById("pbr-navidad-banner-snow");
+    if (!banner || !canvas) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var width = 0;
+    var height = 0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var flakes = [];
+    var tick = 0;
+
+    function makeFlake(randomY) {
+      var layer = Math.random();
+      return {
+        x: Math.random() * Math.max(width, 200),
+        y: randomY ? Math.random() * Math.max(height, 80) : -8 - Math.random() * 20,
+        r: 1.8 + layer * 3.8,
+        vy: 0.25 + layer * 0.7,
+        vx: (Math.random() - 0.5) * 0.28,
+        phase: Math.random() * Math.PI * 2,
+        rot: Math.random() * Math.PI,
+        vr: -0.02 + Math.random() * 0.04,
+        alpha: 0.55 + layer * 0.4,
+      };
+    }
+
+    function drawCrystal(f) {
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.rot);
+      ctx.globalAlpha = f.alpha;
+      ctx.strokeStyle = "#ffffff";
+      ctx.fillStyle = "rgba(255,255,255,0.95)";
+      ctx.lineWidth = Math.max(0.6, f.r * 0.15);
+      ctx.shadowColor = "rgba(255,255,255,0.85)";
+      ctx.shadowBlur = 3 + f.r * 0.6;
+      for (var a = 0; a < 6; a++) {
+        var ang = (a * Math.PI) / 3;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(ang) * f.r, Math.sin(ang) * f.r);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, Math.max(0.6, f.r * 0.12), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function resize() {
+      var rect = banner.getBoundingClientRect();
+      width = Math.max(Math.round(rect.width), 0);
+      height = Math.max(Math.round(rect.height), 0);
+      if (width < 20 || height < 20) return;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(48, Math.max(18, Math.round((width * height) / 4200)));
+      while (flakes.length < n) flakes.push(makeFlake(true));
+      if (flakes.length > n) flakes.length = n;
+    }
+
+    function step() {
+      if (!width || !height) resize();
+      if (width > 20 && height > 20 && !document.hidden) {
+        tick += 1;
+        ctx.clearRect(0, 0, width, height);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(tick * 0.012 + f.phase) * 0.35;
+          f.rot += f.vr;
+          if (f.y > height + 10) {
+            f.y = -8;
+            f.x = Math.random() * width;
+          }
+          drawCrystal(f);
+        }
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    resize();
+    if (window.ResizeObserver) {
+      try {
+        new ResizeObserver(resize).observe(banner);
+      } catch (e) {}
+    }
+    if (!prefersReducedMotion()) {
+      window.requestAnimationFrame(step);
+    } else {
+      resize();
+      for (var i = 0; i < flakes.length; i++) drawCrystal(flakes[i]);
+    }
+  }
+
+  /* ——— 4. Ocultar temporalmente banner del dashboard ——— */
   function initBannerToggle() {
     var banner = document.getElementById("pbr-navidad-banner");
     var closeBtn = document.getElementById("pbr-navidad-banner-close");
@@ -246,6 +345,7 @@
 
   function init() {
     initMenuSnow();
+    initBannerSnow();
     initNavidadModal();
     initBannerToggle();
     // #region agent log
@@ -262,37 +362,19 @@
         headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "f90248" },
         body: JSON.stringify({
           sessionId: "f90248",
-          runId: "force-v101",
-          hypothesisId: "ACCORD-WHITE",
+          runId: "force-v102",
+          hypothesisId: "DASH-LUX",
           location: "pbr-navidad.js:init",
-          message: "natural dark options + backup modal probe v101",
+          message: "badge clean + banner snow + dash lux probe",
           data: {
-            cacheHint: "101",
+            cacheHint: "102",
             metaCache: (document.querySelector('meta[name="pbr-cache-v"]') || {}).content || null,
-            bodyOn: document.body.classList.contains("pbr-navidad-on"),
-            hubs: document.querySelectorAll(".app-sidebar__hub").length,
-            accords: document.querySelectorAll(".app-sidebar__accord").length,
-            accordBg: (function () {
-              var a = document.querySelector(".app-sidebar__accord");
-              if (!a) return null;
-              return (window.getComputedStyle(a).backgroundColor || "").slice(0, 80);
-            })(),
-            sbSurface: (function () {
-              var s = document.querySelector(".app-sidebar--v4");
-              if (!s) return null;
-              return window.getComputedStyle(s).getPropertyValue("--sb-surface").trim();
-            })(),
-            whiteAccordsGone: (function () {
-              var list = document.querySelectorAll(".app-sidebar__accord");
-              for (var i = 0; i < list.length; i++) {
-                var c = window.getComputedStyle(list[i]).backgroundColor || "";
-                if (c.indexOf("255, 255, 255") !== -1 || c.indexOf("255,255,255") !== -1) return false;
-                if (c.indexOf("245, 240, 232") !== -1) return false;
-              }
-              return true;
-            })(),
-            backupModal: !!document.getElementById("pbr-backup-modal"),
             badgeText: badge ? (badge.textContent || "").replace(/\s+/g, " ").trim() : null,
+            badgeHasVersion: badge ? /men[uú]\s*v\d+/i.test(badge.textContent || "") : null,
+            bannerSnow: !!document.getElementById("pbr-navidad-banner-snow"),
+            dashLux: !!document.querySelector(".dash--lux"),
+            heroRings: document.querySelectorAll(".dash-stat__ring").length,
+            bodyOn: document.body.classList.contains("pbr-navidad-on"),
             snow: !!document.getElementById("pbr-navidad-menu-snow"),
             isMobile: document.documentElement.getAttribute("data-pbr-class") === "mobile",
           },
