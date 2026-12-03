@@ -1,5 +1,19 @@
 {% extends "base.html" %}
 {% load static %}
+{% block mobile_menu_toggle %}
+<button type="button" class="app-menu-toggle" id="pbr-menu-toggle"
+  aria-controls="pbr-app-sidebar" aria-expanded="false" aria-label="Abrir menú">
+  <svg class="app-menu-toggle__icon app-menu-toggle__icon--open" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M4 6h16M4 12h16M4 18h16"/>
+  </svg>
+  <svg class="app-menu-toggle__icon app-menu-toggle__icon--close" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden>
+    <path d="M18 6L6 18M6 6l12 12"/>
+  </svg>
+  <span>Menú</span>
+</button>
+{% endblock %}
 {% block content %}
 {# En móvil el menú es un cajón (drawer); aquí solo queda el formulario a pantalla completa. #}
 <div class="app-layout">

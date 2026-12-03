@@ -119,6 +119,7 @@
   <header class="app-header" id="pbr-app-header" data-pbr-header>
     {% include "includes/pbr_navidad_header.html" %}
     <div class="app-wrap app-header__inner">
+      {% block mobile_menu_toggle %}{% endblock %}
       <a class="brand brand--logo" href="{% url 'home' %}" aria-label="{{ marca_portal.nombre|default:'Paredes' }} — inicio">
         <img src="{% static marca_portal.logo|default:'logo_paredes_desarrollos.png' %}" alt="{{ marca_portal.nombre|default:'Paredes' }}" class="brand__img" decoding="async">
       </a>
@@ -295,7 +296,7 @@
       } catch (e) {}
       if ("serviceWorker" in navigator) {
         navigator.serviceWorker
-          .register(swUrl, { scope: "/" })
+          .register(swUrl, { scope: "/", updateViaCache: "none" })
           .then(function (reg) {
             return reg.update();
           })

@@ -93,7 +93,8 @@ self.addEventListener("fetch", (event) => {
       (async () => {
         const noCachePage = isAuthSensitivePath(url.pathname);
         try {
-          const fresh = await fetch(request, noCachePage ? { cache: "no-store" } : undefined);
+          // HTML siempre desde red; la copia local se conserva solo como respaldo sin conexión.
+          const fresh = await fetch(request, { cache: "no-store" });
           if (fresh && fresh.ok && !noCachePage) {
             const copy = fresh.clone();
             const pages = await caches.open(CACHE_PAGES);
@@ -139,7 +140,7 @@ self.addEventListener("fetch", (event) => {
         // Layout crítico: red primero (evita CSS/JS móvil viejo en el teléfono).
         if (isCriticalStatic(url.pathname)) {
           try {
-            const fresh = await fetch(request, { cache: "no-cache" });
+            const fresh = await fetch(request, { cache: "no-store" });
             if (fresh && fresh.ok) {
               const copy = fresh.clone();
               caches.open(CACHE_STATIC).then((cache) => cache.put(request, copy));
