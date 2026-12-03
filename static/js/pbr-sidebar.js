@@ -254,6 +254,9 @@
 
   function setupMobileDrawer() {
     var sidebar = document.getElementById("pbr-app-sidebar");
+    // #region agent log
+    fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"f90248"},body:JSON.stringify({sessionId:"f90248",runId:"mobile-menu-pre-fix",hypothesisId:"H1-H2",location:"pbr-sidebar.js:setupMobileDrawer",message:"drawer setup entry",data:{sidebarFound:!!sidebar,readyState:document.readyState,pbrClass:document.documentElement.getAttribute("data-pbr-class"),pbrView:document.documentElement.getAttribute("data-pbr-view"),width:window.innerWidth},timestamp:Date.now()})}).catch(function(){});
+    // #endregion
     if (!sidebar) return;
 
     var headerInner = document.querySelector(".app-header .app-header__inner");
@@ -297,7 +300,14 @@
       if (sidebar) {
         sidebar.setAttribute("aria-hidden", open || !isMobileClass() ? "false" : "true");
       }
+      // #region agent log
+      fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"f90248"},body:JSON.stringify({sessionId:"f90248",runId:"mobile-menu-pre-fix",hypothesisId:"H4",location:"pbr-sidebar.js:setOpen",message:"drawer state applied",data:{requestedOpen:open,isMobile:isMobileClass(),htmlOpen:document.documentElement.classList.contains("app-nav-open"),bodyOpen:document.body.classList.contains("app-nav-open"),sidebarTransform:getComputedStyle(sidebar).transform,sidebarVisibility:getComputedStyle(sidebar).visibility,backdropHidden:backdrop.hidden},timestamp:Date.now()})}).catch(function(){});
+      // #endregion
     }
+
+    // #region agent log
+    (function(){var r=toggle&&toggle.getBoundingClientRect();var s=toggle&&getComputedStyle(toggle);fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"f90248"},body:JSON.stringify({sessionId:"f90248",runId:"mobile-menu-pre-fix",hypothesisId:"H3",location:"pbr-sidebar.js:toggle-ready",message:"menu toggle rendered",data:{toggleFound:!!toggle,headerFound:!!headerInner,display:s&&s.display,visibility:s&&s.visibility,opacity:s&&s.opacity,rect:r&&{x:r.x,y:r.y,width:r.width,height:r.height},headerChildren:headerInner&&headerInner.children.length},timestamp:Date.now()})}).catch(function(){});})();
+    // #endregion
 
     function closeNav() {
       setOpen(false);
@@ -306,6 +316,9 @@
     if (toggle && !toggle.__pbrBound) {
       toggle.__pbrBound = true;
       toggle.addEventListener("click", function () {
+        // #region agent log
+        fetch("http://127.0.0.1:7736/ingest/ca2db92d-f293-4077-9a7c-4ed7653f09ee",{method:"POST",headers:{"Content-Type":"application/json","X-Debug-Session-Id":"f90248"},body:JSON.stringify({sessionId:"f90248",runId:"mobile-menu-pre-fix",hypothesisId:"H2-H4",location:"pbr-sidebar.js:toggle-click",message:"menu toggle activated",data:{isMobile:isMobileClass(),pbrClass:document.documentElement.getAttribute("data-pbr-class"),pbrView:document.documentElement.getAttribute("data-pbr-view"),currentlyOpen:document.body.classList.contains("app-nav-open")},timestamp:Date.now()})}).catch(function(){});
+        // #endregion
         if (!isMobileClass()) return;
         setOpen(!document.body.classList.contains("app-nav-open"));
       });
